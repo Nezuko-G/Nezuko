@@ -4,34 +4,43 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
 import { Wallet, CheckCircle2 } from "lucide-react";
+import { Section, SectionHeader } from "@/components/marketing/section";
 
 export default function MenaSection() {
   const t = useTranslations("landing.mena");
 
   return (
-    <section className="w-full py-32 bg-background px-6">
-      <div className="max-w-6xl mx-auto flex flex-col items-center gap-12">
-        <h2 className="text-4xl md:text-6xl font-extrabold text-secondary text-center leading-tight whitespace-pre-line mb-10">
-          {t("title")}
-        </h2>
+    <Section tone="light" spacing="lg">
+      <div className="flex flex-col items-center gap-12">
+        <SectionHeader
+          title={t("title")}
+          className="mb-2"
+          titleClassName="whitespace-pre-line text-display-sm md:text-display-lg"
+        />
 
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="w-full bg-[#121212] rounded-[2.5rem] rounded-br-[120px] md:rounded-br-[250px] flex flex-col md:flex-row items-center overflow-hidden min-h-150"
+          className="relative flex min-h-150 w-full flex-col overflow-hidden rounded-[2.5rem] rounded-br-[120px] bg-secondary md:flex-row md:rounded-br-[250px] rtl:rounded-br-[2.5rem] rtl:rounded-bl-[250px]"
         >
-          <div className="flex-1 p-10 md:p-20 flex flex-col justify-center">
-            <Wallet className="text-gray-400 mb-8" size={56} />
-            <h3 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
+          <div
+            aria-hidden="true"
+            className="bg-grid-dark pointer-events-none absolute inset-0 opacity-50"
+          />
+          <div className="relative flex flex-1 flex-col justify-center p-10 md:p-20">
+            <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl border border-primary-400/20 bg-primary-400/10">
+              <Wallet className="text-primary-300" size={28} />
+            </div>
+            <h3 className="mb-6 text-display-sm font-bold leading-tight text-white md:text-display-md">
               {t("f1_title")}
             </h3>
-            <p className="text-gray-400 text-lg md:text-xl leading-relaxed">
+            <p className="text-body-lg leading-relaxed text-white/55">
               {t("f1_desc")}
             </p>
           </div>
-          <div className="flex-1 relative w-full h-100 md:h-150">
+          <div className="relative h-100 w-full flex-1 md:h-150">
             <Image
               src="/home/second.png"
               alt="Salary Data"
@@ -46,9 +55,9 @@ export default function MenaSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="w-full bg-[#F4F5F7] rounded-[2.5rem] rounded-tl-[120px] md:rounded-tl-[250px] flex flex-col-reverse md:flex-row items-center overflow-hidden min-h-150"
+          className="flex min-h-150 w-full flex-col-reverse overflow-hidden rounded-[2.5rem] rounded-tl-[120px] bg-surface-muted md:flex-row md:rounded-tl-[250px] rtl:rounded-tl-[2.5rem] rtl:rounded-tr-[250px]"
         >
-          <div className="flex-1 relative w-full h-100 md:h-150 bg-white/50 p-10 flex items-center justify-center">
+          <div className="relative flex h-100 w-full flex-1 items-center justify-center bg-white/40 p-10 md:h-150">
             <Image
               src="/home/fourth.png"
               alt="Compliance Integrations"
@@ -56,17 +65,19 @@ export default function MenaSection() {
               className="object-cover"
             />
           </div>
-          <div className="flex-1 p-10 md:p-20 flex flex-col justify-center">
-            <CheckCircle2 className="text-gray-500 mb-8" size={56} />
-            <h3 className="text-3xl md:text-5xl font-bold text-secondary mb-6 leading-tight">
+          <div className="flex flex-1 flex-col justify-center p-10 md:p-20">
+            <div className="mb-8 flex h-14 w-14 items-center justify-center rounded-2xl border border-primary-200 bg-primary-50">
+              <CheckCircle2 className="text-primary-700" size={28} />
+            </div>
+            <h3 className="mb-6 text-display-sm font-bold leading-tight text-content-dark md:text-display-md">
               {t("f2_title")}
             </h3>
-            <p className="text-content-muted text-lg md:text-xl leading-relaxed">
+            <p className="text-body-lg leading-relaxed text-content-muted">
               {t("f2_desc")}
             </p>
           </div>
         </motion.div>
       </div>
-    </section>
+    </Section>
   );
 }

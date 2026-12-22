@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { AlertTriangle } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 
 export default function Error({
   error,
@@ -18,23 +19,20 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="flex items-center justify-center min-h-[60vh] p-8">
-      <div className="bg-card rounded-2xl border border-gray-100 shadow-sm p-8 flex flex-col items-center gap-5 text-center max-w-md">
-        <div className="w-14 h-14 rounded-full bg-status-error/10 flex items-center justify-center">
-          <AlertTriangle className="w-7 h-7 text-status-error" />
+    <div className="flex min-h-[60vh] items-center justify-center p-8">
+      <div className="flex max-w-md flex-col items-center gap-5 rounded-2xl border border-border bg-card p-8 text-center shadow-card">
+        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-error-50">
+          <AlertTriangle className="h-7 w-7 text-error-600" />
         </div>
         <div className="space-y-2">
-          <h2 className="text-xl font-bold text-content-dark">{t("title")}</h2>
-          <p className="text-sm text-content-muted leading-relaxed">
+          <h2 className="text-title-lg font-bold text-content-dark">{t("title")}</h2>
+          <p className="text-sm leading-relaxed text-content-muted">
             {t("description")}
           </p>
         </div>
-        <button
-          onClick={reset}
-          className="bg-primary hover:bg-primary/80 text-secondary text-sm font-semibold px-6 py-2.5 rounded-lg transition-colors shadow-lg shadow-primary/20"
-        >
+        <Button onClick={reset} shape="pill" className="px-6">
           {t("tryAgain")}
-        </button>
+        </Button>
       </div>
     </div>
   );

@@ -85,7 +85,10 @@ export default async function RootLayout({
       className={`${jakarta.variable} ${plexArabic.variable}`}
     >
       <head />
-      <body className="min-h-screen bg-background font-sans text-content antialiased">
+      <body
+        className="min-h-screen bg-background font-sans text-content antialiased"
+        suppressHydrationWarning
+      >
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Providers>
             <LocaleProvider>

@@ -25,8 +25,8 @@ import {
 } from "./utils/services.utils";
 
 
-const DARK_BG = "bg-[#000028]";
-const LIGHT_BG = "bg-[#f8fafc]";
+const DARK_BG = "bg-secondary";
+const LIGHT_BG = "bg-background";
 
 function Section({
     dark = false,
@@ -64,7 +64,7 @@ function FaqRow({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: index * 0.07 }}
-            className={`border-b last:border-0 ${dark ? "border-white/10" : "border-gray-100"}`}
+            className={`border-b last:border-0 ${dark ? "border-white/10" : "border-border"}`}
         >
             <button
                 onClick={() => setOpen(!open)}
@@ -77,7 +77,7 @@ function FaqRow({
                 </span>
                 <span
                     className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all group-hover:bg-primary/10 group-hover:text-primary
-          ${dark ? "bg-white/10 text-white/40" : "bg-gray-100 text-gray-400"}`}
+          ${dark ? "bg-white/10 text-white/40" : "bg-gray-100 text-content-subtle"}`}
                 >
                     {open ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
                 </span>
@@ -92,7 +92,7 @@ function FaqRow({
                         className="overflow-hidden"
                     >
                         <p
-                            className={`pb-5 text-sm leading-relaxed ${dark ? "text-white/50" : "text-gray-500"}`}
+                            className={`pb-5 text-sm leading-relaxed ${dark ? "text-white/50" : "text-content-muted"}`}
                         >
                             {a}
                         </p>
@@ -139,7 +139,7 @@ export default function ServicesPage() {
                         <div className="flex flex-col sm:flex-row gap-3 justify-center">
                             <Link
                                 href="/book-demo"
-                                className="inline-flex items-center justify-center gap-2 bg-primary text-secondry font-bold px-8 py-4 rounded-xl shadow-xl hover:bg-primary/90 transition-all text-sm"
+                                className="inline-flex items-center justify-center gap-2 bg-primary text-secondary font-bold px-8 py-4 rounded-xl shadow-xl hover:bg-primary/90 transition-all text-sm"
                             >
                                 {t("hero.cta")} <ArrowRight size={16} />
                             </Link>
@@ -162,10 +162,10 @@ export default function ServicesPage() {
                             viewport={{ once: true }}
                             className="text-center mb-12"
                         >
-                            <h2 className="text-3xl md:text-4xl font-extrabold text-[#0f172a] mb-3">
+                            <h2 className="text-3xl md:text-4xl font-extrabold text-content-dark mb-3">
                                 {t("services.title")}
                             </h2>
-                            <p className="text-gray-500 text-base max-w-xl mx-auto">
+                            <p className="text-content-muted text-base max-w-xl mx-auto">
                                 {t("services.subtitle")}
                             </p>
                         </motion.div>
@@ -182,10 +182,10 @@ export default function ServicesPage() {
                                         whileInView={{ opacity: 1, y: 0 }}
                                         viewport={{ once: true }}
                                         transition={{ duration: 0.4, delay: i * 0.08 }}
-                                        className={`bg-white rounded-2xl border shadow-sm p-6 relative overflow-hidden transition-all
+                                        className={`bg-card rounded-2xl border shadow-sm p-6 relative overflow-hidden transition-all
                       ${s.highlight
                                                 ? "border-primary/30 ring-1 ring-primary/20 shadow-primary/10"
-                                                : "border-gray-100"
+                                                : "border-border"
                                             }`}
                                     >
                                         {s.highlight && (
@@ -196,10 +196,10 @@ export default function ServicesPage() {
                                         <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                                             <Icon size={20} className="text-primary" />
                                         </div>
-                                        <h3 className="font-extrabold text-[#0f172a] text-base mb-1.5">
+                                        <h3 className="font-extrabold text-content-dark text-base mb-1.5">
                                             {title}
                                         </h3>
-                                        <p className="text-sm text-gray-500 leading-relaxed">{desc}</p>
+                                        <p className="text-sm text-content-muted leading-relaxed">{desc}</p>
                                     </motion.div>
                                 );
                             })}
@@ -280,10 +280,10 @@ export default function ServicesPage() {
                             viewport={{ once: true }}
                             className="text-center mb-12"
                         >
-                            <h2 className="text-3xl md:text-5xl font-extrabold text-[#0f172a] mb-3">
+                            <h2 className="text-3xl md:text-5xl font-extrabold text-content-dark mb-3">
                                 {t("testimonials.title")}
                             </h2>
-                            <p className="text-gray-500 text-lg">{t("testimonials.subtitle")}</p>
+                            <p className="text-content-muted text-lg">{t("testimonials.subtitle")}</p>
                         </motion.div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                             {TESTIMONIALS.map((item, i) => (
@@ -293,7 +293,7 @@ export default function ServicesPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ duration: 0.5, delay: i * 0.15 }}
-                                    className="bg-white rounded-4xl border border-gray-100 shadow-xl p-8 flex flex-col justify-between min-h-70"
+                                    className="bg-card rounded-4xl border border-border shadow-xl p-8 flex flex-col justify-between min-h-70"
                                 >
                                     <div>
                                         <div className="flex gap-0.5 mb-5">
@@ -301,7 +301,7 @@ export default function ServicesPage() {
                                                 <Star key={s} size={14} className="text-amber-400 fill-amber-400" />
                                             ))}
                                         </div>
-                                        <p className="text-[#0f172a] text-base leading-relaxed font-semibold mb-6">
+                                        <p className="text-content-dark text-base leading-relaxed font-semibold mb-6">
                                             &quot;{item.quote}&quot;
                                         </p>
                                     </div>
@@ -315,8 +315,8 @@ export default function ServicesPage() {
                                             />
                                         </div>
                                         <div>
-                                            <p className="font-black text-[#0f172a] text-sm">{item.name}</p>
-                                            <p className="text-xs text-gray-400">
+                                            <p className="font-black text-content-dark text-sm">{item.name}</p>
+                                            <p className="text-xs text-content-subtle">
                                                 {item.role}{" "}
                                                 <span className="text-primary font-bold">@ {item.company}</span>
                                             </p>
@@ -337,12 +337,12 @@ export default function ServicesPage() {
                             viewport={{ once: true }}
                             className="text-center mb-12"
                         >
-                            <h2 className="text-3xl md:text-5xl font-extrabold text-[#0f172a] mb-3">
+                            <h2 className="text-3xl md:text-5xl font-extrabold text-content-dark mb-3">
                                 {t("faq.title")}
                             </h2>
-                            <p className="text-gray-500 text-lg">{t("faq.subtitle")}</p>
+                            <p className="text-content-muted text-lg">{t("faq.subtitle")}</p>
                         </motion.div>
-                        <div className="bg-white rounded-4xl border border-gray-100 shadow-lg px-6 md:px-10 py-2">
+                        <div className="bg-card rounded-4xl border border-border shadow-lg px-6 md:px-10 py-2">
                             {faqs.map((item, i) => (
                                 <FaqRow key={i} q={item.q} a={item.a} index={i} dark={false} />
                             ))}
@@ -375,7 +375,7 @@ export default function ServicesPage() {
                             <div className="flex flex-col sm:flex-row gap-4 justify-center">
                                 <Link
                                     href="/book-demo"
-                                    className="inline-flex items-center justify-center gap-2 bg-primary text-secondry font-bold px-8 py-4 rounded-xl shadow-xl hover:bg-primary/90 transition-all text-sm"
+                                    className="inline-flex items-center justify-center gap-2 bg-primary text-secondary font-bold px-8 py-4 rounded-xl shadow-xl hover:bg-primary/90 transition-all text-sm"
                                 >
                                     {t("cta.ctaDemo")} <ArrowRight size={16} />
                                 </Link>

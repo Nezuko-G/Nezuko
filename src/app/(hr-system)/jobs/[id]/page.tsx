@@ -54,7 +54,7 @@ export default function JobDetailsPage() {
         <span className="text-primary">{job.title}</span>
       </div>
 
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-card p-6 rounded-3xl border border-gray-100 shadow-sm">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-card p-6 rounded-3xl border border-border shadow-sm">
         <div className="space-y-1">
           <h1 className="text-3xl font-extrabold text-secondary">
             {job.title}
@@ -90,8 +90,8 @@ export default function JobDetailsPage() {
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-card p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col gap-2">
-          <MapPin size={22} className="text-[#00FFB9]" />
+        <div className="bg-card p-5 rounded-2xl border border-border shadow-sm flex flex-col gap-2">
+          <MapPin size={22} className="text-primary-600" />
           <div>
             <p className="text-[10px] font-extrabold text-content-muted uppercase tracking-wider">
               {t("stats.location")}
@@ -107,8 +107,8 @@ export default function JobDetailsPage() {
             </p>
           </div>
         </div>
-        <div className="bg-card p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col gap-2">
-          <Briefcase size={22} className="text-[#00FFB9]" />
+        <div className="bg-card p-5 rounded-2xl border border-border shadow-sm flex flex-col gap-2">
+          <Briefcase size={22} className="text-primary-600" />
           <div>
             <p className="text-[10px] font-extrabold text-content-muted uppercase tracking-wider">
               {t("stats.type")}
@@ -121,8 +121,8 @@ export default function JobDetailsPage() {
             </p>
           </div>
         </div>
-        <div className="bg-card p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col gap-2">
-          <Building size={22} className="text-[#00FFB9]" />
+        <div className="bg-card p-5 rounded-2xl border border-border shadow-sm flex flex-col gap-2">
+          <Building size={22} className="text-primary-600" />
           <div>
             <p className="text-[10px] font-extrabold text-content-muted uppercase tracking-wider">
               {t("stats.workMode")}
@@ -135,8 +135,8 @@ export default function JobDetailsPage() {
             </p>
           </div>
         </div>
-        <div className="bg-card p-5 rounded-2xl border border-gray-100 shadow-sm flex flex-col gap-2">
-          <CalendarClock size={22} className="text-[#00FFB9]" />
+        <div className="bg-card p-5 rounded-2xl border border-border shadow-sm flex flex-col gap-2">
+          <CalendarClock size={22} className="text-primary-600" />
           <div>
             <p className="text-[10px] font-extrabold text-content-muted uppercase tracking-wider">
               {t("stats.expires")}
@@ -148,7 +148,7 @@ export default function JobDetailsPage() {
         </div>
       </div>
 
-      <div className="bg-card p-6 md:p-8 rounded-3xl border border-gray-100 shadow-sm space-y-8">
+      <div className="bg-card p-6 md:p-8 rounded-3xl border border-border shadow-sm space-y-8">
         <div>
           <h3 className="text-sm font-extrabold text-secondary uppercase tracking-wider mb-3">
             {t("info.description")}
@@ -158,7 +158,7 @@ export default function JobDetailsPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-gray-50">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-border">
           <div className="space-y-4">
             <h3 className="text-sm font-extrabold text-secondary uppercase tracking-wider flex items-center gap-2">
               <CheckCircle2 size={16} className="text-primary" />{" "}
@@ -188,7 +188,7 @@ export default function JobDetailsPage() {
               {t("info.requirements")}
             </h3>
             <ul className="space-y-3">
-              <li className="text-sm font-black text-content-dark bg-gray-50 p-3 rounded-xl border border-gray-100">
+              <li className="text-sm font-black text-content-dark bg-surface-muted p-3 rounded-xl border border-border">
                 {job.experienceLevel?.title || "---"}
               </li>
               {job.requirements?.map((req) => (
@@ -209,18 +209,18 @@ export default function JobDetailsPage() {
           </div>
         </div>
 
-        <div className="pt-6 border-t border-gray-50">
+        <div className="pt-6 border-t border-border">
           <h3 className="text-sm font-extrabold text-secondary uppercase tracking-wider mb-4">
             {t("info.classification")}
           </h3>
           <div className="flex flex-wrap items-center gap-2">
-            <span className="px-3 py-1.5 bg-[#ccffef] text-[#000028] border border-[#00FFB9] text-xs font-bold rounded-lg">
+            <span className="px-3 py-1.5 bg-primary-50 text-primary-800 border border-primary-200 text-xs font-bold rounded-lg">
               {job.fieldOfWork?.name || "---"}
             </span>
             {job.keywords?.map((kw) => (
               <span
                 key={kw._id}
-                className="px-3 py-1.5 bg-gray-50 border border-gray-200 text-content-muted text-xs font-bold rounded-lg"
+                className="px-3 py-1.5 bg-surface-muted border border-border text-content-muted text-xs font-bold rounded-lg"
               >
                 {kw.word}
               </span>

@@ -1,14 +1,29 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
-import { Eye, Pencil, UserX } from "lucide-react";
+import { Eye, Pencil, UserX, Plus, Search } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useEmployees } from "../hooks/useEmployees";
 import { useDepartments } from "@/app/(hr-system)/departments/hooks/useDepartments";
 import { Pagination } from "@/app/(hr-system)/_components/Pagination";
 import type { EmployeeSummary } from "../types/employees.dto";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { Button } from "@/components/ui/button";
+import { Avatar } from "@/components/ui/avatar";
+import { Badge, StatusBadge } from "@/components/ui/badge";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { TableSkeleton } from "@/components/ui/data-states";
 
 interface Props {
   onAddClick: () => void;
@@ -24,6 +39,12 @@ export default function EmployeeTable({ onAddClick, onTerminate }: Props) {
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
   const limit = 10;
+
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
 
   const { data: employeesData, isLoading } = useEmployees({
     page,
@@ -58,174 +79,180 @@ export default function EmployeeTable({ onAddClick, onTerminate }: Props) {
     <div className="flex flex-col gap-4">
       <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-extrabold text-secondary">
+          <h1 className="text-title-xl font-extrabold tracking-tight text-content-dark">
             {t("title")}
           </h1>
           <p className="mt-1 text-sm text-content-muted">{t("subtitle")}</p>
         </div>
 
-        <button
-          onClick={onAddClick}
-          className="rounded-xl bg-primary px-4 py-2 text-sm font-bold text-secondary shadow transition hover:opacity-90"
-        >
-          + {t("addEmployee")}
-        </button>
+        <Button onClick={onAddClick} leftIcon={<Plus className="h-4 w-4" />}>
+          {t("addEmployee")}
+        </Button>
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row">
-        <input
-          type="text"
-          placeholder={t("searchPlaceholder")}
-          value={search}
-          onChange={handleSearchChange}
-          className="flex-1 rounded-xl border border-gray-200 bg-card px-4 py-2 text-sm text-content focus:outline-none focus:ring-2 focus:ring-primary/30"
-        />
-        <select
-          value={departmentId}
-          onChange={handleDepartmentChange}
-          className="rounded-xl border border-gray-200 bg-card px-3 py-2 text-sm text-content focus:outline-none"
-        >
-          <option value="">{t("allDepartments")}</option>
-          {departments.map((d) => (
-            <option key={d.id} value={d.id}>
-              {d.name}
-            </option>
-          ))}
-        </select>
-        <select
-          value={status}
-          onChange={handleStatusChange}
-          className="rounded-xl border border-gray-200 bg-card px-3 py-2 text-sm text-content focus:outline-none"
-        >
-          <option value="">{t("allStatuses")}</option>
-          <option value="ACTIVE">{t("status.active")}</option>
-          <option value="TERMINATED">{t("status.terminated")}</option>
-        </select>
+        <div className="flex-1">
+          <Input
+            type="text"
+            placeholder={t("searchPlaceholder")}
+            value={search}
+            onChange={handleSearchChange}
+            leadingIcon={<Search />}
+            aria-label={t("searchPlaceholder")}
+          />
+        </div>
+        <div className="sm:w-52">
+          <Select
+            value={departmentId}
+            onChange={handleDepartmentChange}
+            aria-label={t("table.department")}
+          >
+            <option value="">{t("allDepartments")}</option>
+            {departments.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.name}
+              </option>
+            ))}
+          </Select>
+        </div>
+        <div className="sm:w-44">
+          <Select
+            value={status}
+            onChange={handleStatusChange}
+            aria-label={t("table.status")}
+          >
+            <option value="">{t("allStatuses")}</option>
+            <option value="ACTIVE">{t("status.active")}</option>
+            <option value="TERMINATED">{t("status.terminated")}</option>
+          </Select>
+        </div>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-gray-100 bg-card shadow-sm">
-        <table className="w-full text-sm">
-          <thead>
-            <tr className="border-b border-gray-100 text-xs font-bold uppercase tracking-wider text-content-muted">
-              <th className="px-5 py-4 text-left">{t("table.employee")}</th>
-              <th className="px-5 py-4 text-left">{t("table.code")}</th>
-              <th className="px-5 py-4 text-left">{t("table.department")}</th>
-              <th className="px-5 py-4 text-left">{t("table.hireDate")}</th>
-              <th className="px-5 py-4 text-left">{t("table.status")}</th>
-              <th className="px-5 py-4 text-right">{t("table.actions")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {isLoading ? (
-              <tr>
-                <td
-                  colSpan={6}
-                  className="py-16 text-center text-content-muted"
-                >
-                  {t("loading")}
-                </td>
-              </tr>
-            ) : employees.length === 0 ? (
-              <tr>
-                <td
-                  colSpan={6}
-                  className="py-16 text-center text-content-muted"
-                >
-                  {t("noResults")}
-                </td>
-              </tr>
-            ) : (
-              employees.map((emp) => {
-                const isTerminated = emp.status === "TERMINATED";
-                const initials = `${emp.firstName[0]}${emp.lastName[0]}`;
-                return (
-                  <tr
-                    key={emp.id}
-                    className={cn(
-                      "border-b border-gray-50 transition-colors last:border-0",
-                      isTerminated ? "opacity-50" : "hover:bg-gray-50/60",
-                    )}
-                  >
-                    <td className="px-5 py-4">
-                      <div className="flex items-center gap-3">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-bold text-primary">
-                          {initials}
+      {isLoading ? (
+        <TableSkeleton
+          rows={limit}
+          columns={[
+            { key: "employee", label: t("table.employee") },
+            { key: "code", label: t("table.code") },
+            { key: "department", label: t("table.department") },
+            { key: "hireDate", label: t("table.hireDate") },
+            { key: "status", label: t("table.status") },
+            { key: "actions", label: t("table.actions") },
+          ]}
+        />
+      ) : (
+        <TableContainer>
+          <Table>
+            <TableHeader>
+              <TableRow className="hover:bg-transparent">
+                <TableHead>{t("table.employee")}</TableHead>
+                <TableHead>{t("table.code")}</TableHead>
+                <TableHead>{t("table.department")}</TableHead>
+                <TableHead>{t("table.hireDate")}</TableHead>
+                <TableHead>{t("table.status")}</TableHead>
+                <TableHead className="text-end">{t("table.actions")}</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {employees.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={6} className="py-16 text-center text-content-muted">
+                    {t("noResults")}
+                  </TableCell>
+                </TableRow>
+              ) : (
+                employees.map((emp) => {
+                  const isTerminated = emp.status === "TERMINATED";
+                  return (
+                    <TableRow
+                      key={emp.id}
+                      className={cn(isTerminated && "opacity-55")}
+                    >
+                      <TableCell>
+                        <div className="flex items-center gap-3">
+                          <Avatar
+                            name={`${emp.firstName} ${emp.lastName}`}
+                            size="sm"
+                          />
+                          <div>
+                            <p className="font-semibold text-content-dark">
+                              {emp.firstName} {emp.lastName}
+                            </p>
+                            <p className="text-xs text-content-muted">
+                              {emp.email}
+                            </p>
+                          </div>
                         </div>
-                        <div>
-                          <p className="font-semibold text-secondary">
-                            {emp.firstName} {emp.lastName}
-                          </p>
-                          <p className="text-xs text-content-muted">
-                            {emp.email}
-                          </p>
-                        </div>
-                      </div>
-                    </td>
-                    <td className="px-5 py-4">
-                      <span className="font-mono text-xs text-content-muted">
-                        {emp.employeeCode}
-                      </span>
-                    </td>
-                    <td className="px-5 py-4">
-                      <span className="rounded-md bg-primary/10 px-2 py-1 text-xs font-semibold text-primary">
-                        {emp.department?.name ?? "—"}
-                      </span>
-                    </td>
-                    <td className="px-5 py-4 text-content-muted">
-                      {emp.hireDate
-                        ? new Date(emp.hireDate).toLocaleDateString()
-                        : "—"}
-                    </td>
-                    <td className="px-5 py-4">
-                      <span
-                        className={cn(
-                          "rounded-md px-2 py-1 text-xs font-bold",
-                          isTerminated
-                            ? "bg-status-error/10 text-status-error"
-                            : "bg-status-success/10 text-status-success",
-                        )}
-                      >
-                        {t(`status.${emp.status.toLowerCase()}`)}
-                      </span>
-                    </td>
-                    <td className="px-5 py-4">
-                      <div className="flex items-center justify-end gap-2">
-                        <button
-                          onClick={() => router.push(`/employees/${emp.id}`)}
-                          className="rounded-lg p-1.5 text-content-muted transition hover:bg-gray-100 hover:text-secondary"
-                          title={t("actions.view")}
+                      </TableCell>
+                      <TableCell>
+                        <span className="font-mono text-xs text-content-muted">
+                          {emp.employeeCode}
+                        </span>
+                      </TableCell>
+                      <TableCell>
+                        <Badge variant="primary" pill={false}>
+                          {emp.department?.name ?? "—"}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-content-muted">
+                        {emp.hireDate && !isNaN(new Date(emp.hireDate).getTime())
+                          ? mounted
+                            ? new Date(emp.hireDate).toLocaleDateString()
+                            : new Date(emp.hireDate).toISOString().split("T")[0]
+                          : "—"}
+                      </TableCell>
+                      <TableCell>
+                        <StatusBadge
+                          tone={isTerminated ? "error" : "success"}
+                          size="sm"
                         >
-                          <Eye size={15} />
-                        </button>
-                        {!isTerminated && (
-                          <>
-                            <button
-                              onClick={() =>
-                                router.push(`/employees/${emp.id}`)
-                              }
-                              className="rounded-lg p-1.5 text-content-muted transition hover:bg-gray-100 hover:text-secondary"
-                              title={t("actions.edit")}
-                            >
-                              <Pencil size={15} />
-                            </button>
-                            <button
-                              onClick={() => onTerminate(emp)}
-                              className="rounded-lg p-1.5 text-content-muted transition hover:bg-status-error/10 hover:text-status-error"
-                              title={t("actions.terminate")}
-                            >
-                              <UserX size={15} />
-                            </button>
-                          </>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })
-            )}
-          </tbody>
-        </table>
-      </div>
+                          {t(`status.${emp.status.toLowerCase()}`)}
+                        </StatusBadge>
+                      </TableCell>
+                      <TableCell>
+                        <div className="flex items-center justify-end gap-1">
+                          <Button
+                            variant="ghost"
+                            size="icon-sm"
+                            onClick={() => router.push(`/employees/${emp.id}`)}
+                            title={t("actions.view")}
+                            aria-label={t("actions.view")}
+                          >
+                            <Eye size={15} />
+                          </Button>
+                          {!isTerminated && (
+                            <>
+                              <Button
+                                variant="ghost"
+                                size="icon-sm"
+                                onClick={() => router.push(`/employees/${emp.id}`)}
+                                title={t("actions.edit")}
+                                aria-label={t("actions.edit")}
+                              >
+                                <Pencil size={15} />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="icon-sm"
+                                onClick={() => onTerminate(emp)}
+                                title={t("actions.terminate")}
+                                aria-label={t("actions.terminate")}
+                                className="hover:bg-error-50 hover:text-error-600"
+                              >
+                                <UserX size={15} />
+                              </Button>
+                            </>
+                          )}
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })
+              )}
+            </TableBody>
+          </Table>
+        </TableContainer>
+      )}
 
       {!isLoading && employees.length > 0 && (
         <Pagination

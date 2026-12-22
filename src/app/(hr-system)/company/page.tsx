@@ -30,9 +30,9 @@ export default function CompanyPage() {
   );
 
   return (
-    <div className="max-w-3xl mx-auto">
-      <h1 className="text-xl font-bold text-content-dark mb-1">{t("title")}</h1>
-      <p className="text-sm text-content-muted mb-6">{t("subtitle")}</p>
+    <div className="mx-auto max-w-3xl p-4 md:p-6">
+      <h1 className="mb-1 text-title-xl font-bold text-content-dark">{t("title")}</h1>
+      <p className="mb-6 text-sm text-content-muted">{t("subtitle")}</p>
 
       <CompanyTabs activeTab={activeTab} onChange={setActiveTab} />
 

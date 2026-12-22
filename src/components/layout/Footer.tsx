@@ -1,62 +1,99 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { Twitter, Linkedin, Facebook } from "lucide-react";
+import { Container } from "@/components/marketing/section";
 
 export default function Footer() {
   const t = useTranslations("common.footer");
 
+  const socials = [
+    { icon: Twitter, label: "Twitter" },
+    { icon: Linkedin, label: "LinkedIn" },
+    { icon: Facebook, label: "Facebook" },
+  ];
+
   return (
-    <footer className="w-full bg-secondary text-white pt-20 pb-8 px-4 border-t border-gray-800 ">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-16">
-        
-        <div className="lg:col-span-2 flex flex-col items-start">
-          <Link href="/" className="text-3xl font-bold tracking-wider text-white mb-6">
-            NEZUKO
-          </Link>
-          <p className="text-gray-400 text-sm leading-relaxed max-w-sm mb-8">
-            {t("desc")}
-          </p>
-          
-          <div className="flex gap-4">
-            <a href="#" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-secondary transition-colors">
-              <Twitter size={18} />
-            </a>
-            <a href="#" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-secondary transition-colors">
-              <Linkedin size={18} />
-            </a>
-            <a href="#" className="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-secondary transition-colors">
-              <Facebook size={18} />
-            </a>
+    <footer className="relative w-full overflow-hidden border-t border-white/10 bg-secondary px-4 pb-8 pt-20 text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 start-1/4 h-64 w-64 rounded-full bg-primary-500/10 blur-[120px]"
+      />
+
+      <Container size="lg" className="relative">
+        <div className="mb-16 grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-5">
+          <div className="flex flex-col items-start lg:col-span-2">
+            <Link
+              href="/"
+              className="mb-5 inline-flex items-center gap-1.5 text-2xl font-extrabold tracking-tight text-white"
+            >
+              NEZUKO
+              <span className="h-1.5 w-1.5 rounded-full bg-primary-400" />
+            </Link>
+            <p className="mb-8 max-w-sm text-sm leading-relaxed text-white/50">
+              {t("desc")}
+            </p>
+
+            <div className="flex gap-3">
+              {socials.map(({ icon: Icon, label }) => (
+                <a
+                  key={label}
+                  href="#"
+                  aria-label={label}
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/50 transition-all hover:border-primary-400/40 hover:bg-primary-400 hover:text-secondary"
+                >
+                  <Icon size={17} />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-3.5">
+            <h4 className="mb-1 text-sm font-bold text-white">
+              {t("sections.product")}
+            </h4>
+            <Link href="/blogs" className="text-sm text-white/50 transition-colors hover:text-primary-300">
+              {t("links.blogs")}
+            </Link>
+            <Link href="/services" className="text-sm text-white/50 transition-colors hover:text-primary-300">
+              {t("links.services")}
+            </Link>
+            <Link href="/pricing" className="text-sm text-white/50 transition-colors hover:text-primary-300">
+              {t("links.pricing")}
+            </Link>
+          </div>
+
+          <div className="flex flex-col gap-3.5">
+            <h4 className="mb-1 text-sm font-bold text-white">
+              {t("sections.company")}
+            </h4>
+            <Link href="#" className="text-sm text-white/50 transition-colors hover:text-primary-300">
+              {t("links.about")}
+            </Link>
+            <Link href="#" className="text-sm text-white/50 transition-colors hover:text-primary-300">
+              {t("links.careers")}
+            </Link>
+            <Link href="#" className="text-sm text-white/50 transition-colors hover:text-primary-300">
+              {t("links.contact")}
+            </Link>
+          </div>
+
+          <div className="flex flex-col gap-3.5">
+            <h4 className="mb-1 text-sm font-bold text-white">
+              {t("sections.legal")}
+            </h4>
+            <Link href="#" className="text-sm text-white/50 transition-colors hover:text-primary-300">
+              {t("links.privacy")}
+            </Link>
+            <Link href="#" className="text-sm text-white/50 transition-colors hover:text-primary-300">
+              {t("links.terms")}
+            </Link>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4">
-          <h4 className="text-white font-bold mb-2">{t("sections.product")}</h4>
-          <Link href="/blogs" className="text-gray-400 hover:text-primary text-sm transition-colors">{t("links.blogs")}</Link>
-          <Link href="/services" className="text-gray-400 hover:text-primary text-sm transition-colors">{t("links.services")}</Link>
-          <Link href="/pricing" className="text-gray-400 hover:text-primary text-sm transition-colors">{t("links.pricing")}</Link>
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 md:flex-row">
+          <p className="text-sm text-white/40">{t("rights")}</p>
         </div>
-
-        <div className="flex flex-col gap-4">
-          <h4 className="text-white font-bold mb-2">{t("sections.company")}</h4>
-          <Link href="#" className="text-gray-400 hover:text-primary text-sm transition-colors">{t("links.about")}</Link>
-          <Link href="#" className="text-gray-400 hover:text-primary text-sm transition-colors">{t("links.careers")}</Link>
-          <Link href="#" className="text-gray-400 hover:text-primary text-sm transition-colors">{t("links.contact")}</Link>
-        </div>
-
-        <div className="flex flex-col gap-4">
-          <h4 className="text-white font-bold mb-2">{t("sections.legal")}</h4>
-          <Link href="#" className="text-gray-400 hover:text-primary text-sm transition-colors">{t("links.privacy")}</Link>
-          <Link href="#" className="text-gray-400 hover:text-primary text-sm transition-colors">{t("links.terms")}</Link>
-        </div>
-
-      </div>
-
-      <div className="max-w-6xl mx-auto pt-8 border-t border-gray-800 flex flex-col md:flex-row items-center justify-between gap-4">
-        <p className="text-gray-500 text-sm">
-          {t("rights")}
-        </p>
-      </div>
+      </Container>
     </footer>
   );
 }

@@ -27,47 +27,42 @@ import {
   RadialBar,
 } from "recharts";
 import { DashboardResponse } from "../types/dashboard.dto";
+import { chart as chartTokens, motion as motionTokens } from "@/lib/design-tokens";
+import { Badge, type BadgeVariant } from "@/components/ui/badge";
 
-
-const PIE_COLORS = ["#00FFB9", "#00cc94", "#000028", "#1a1a3d"];
+const PIE_COLORS = chartTokens.palette;
 
 const BAR_COLORS: Record<string, string> = {
-  TODO: "#1a1a3d",
-  IN_PROGRESS: "#f59e0b",
-  DONE: "#00FFB9",
-  CANCELLED: "#ef4444",
+  TODO: chartTokens.status.todo,
+  IN_PROGRESS: chartTokens.status.inProgress,
+  DONE: chartTokens.status.done,
+  IN_REVIEW: chartTokens.palette[4],
+  CANCELLED: chartTokens.status.cancelled,
 };
 
-const BADGE_STYLES = {
-  info: "bg-primary-light text-secondary border-2 border-primary/40",
-  warn: "bg-status-warning/10 text-status-warning border-2 border-status-warning/40",
-  success: "bg-status-success/10 text-status-success border-2 border-status-success/40",
+const BADGE_TONES: Record<"info" | "warn" | "success", BadgeVariant> = {
+  info: "primary",
+  warn: "warning",
+  success: "success",
 };
 
 const METRIC_ACCENT: Record<number, string> = {
-  0: "border-l-status-success",
-  1: "border-l-secondary",
-  2: "border-l-status-warning",
-  3: "border-l-primary",
-  4: "border-l-status-warning",
-  5: "border-l-status-success",
+  0: "border-s-success-500",
+  1: "border-s-ink-700",
+  2: "border-s-warning-500",
+  3: "border-s-primary-500",
+  4: "border-s-warning-500",
+  5: "border-s-success-500",
 };
 
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 14 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.35, delay },
-});
+const fadeUp = (delay = 0) => motionTokens.fadeUp(delay);
 
 function SectionDivider({ label }: { label: string }) {
   return (
     <div className="mb-4 mt-6 flex items-center gap-3">
-      <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-      <p className="text-[11px] font-semibold uppercase tracking-widest text-content-muted">
-        {label}
-      </p>
-      <div className="h-px flex-1 bg-gray-200" />
+      <span className="h-1.5 w-1.5 rounded-full bg-primary-500" />
+      <p className="text-overline uppercase text-content-muted">{label}</p>
+      <div className="h-px flex-1 bg-border" />
     </div>
   );
 }
@@ -92,17 +87,17 @@ function MetricCard({
   return (
     <motion.div
       {...fadeUp(delay)}
-      className={`group relative flex flex-col gap-3 overflow-hidden rounded-2xl border-2 border-gray-200 bg-card p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-secondary/20 hover:shadow-md border-l-4 ${METRIC_ACCENT[index]}`}
+      className={`group relative flex flex-col gap-3 overflow-hidden rounded-2xl border border-s-4 border-border bg-card p-4 shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${METRIC_ACCENT[index]}`}
     >
-      <div className="absolute -end-4 -top-4 h-16 w-16 rounded-full bg-secondary/[0.03] transition-all duration-300 group-hover:scale-150" />
+      <div className="absolute -end-4 -top-4 h-16 w-16 rounded-full bg-primary-500/[0.05] transition-all duration-300 group-hover:scale-150" />
       <div className="flex items-center justify-between">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-primary/20 bg-primary-light">
-          <Icon size={16} className="text-secondary" />
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-primary-100 bg-primary-50">
+          <Icon size={16} className="text-primary-700" />
         </div>
         <ArrowUpRight size={14} className="text-content-muted opacity-0 transition-opacity group-hover:opacity-100" />
       </div>
       <div>
-        <p className="text-[28px] font-semibold leading-none tracking-tight text-secondary">
+        <p className="text-[28px] font-semibold leading-none tracking-tight text-content-dark">
           {value}
         </p>
         <p className="mt-1.5 text-[11px] font-medium uppercase tracking-wide text-content-muted">
@@ -110,9 +105,9 @@ function MetricCard({
         </p>
       </div>
       {badge && (
-        <span className={`w-fit rounded-full px-2.5 py-0.5 text-[10px] font-semibold ${BADGE_STYLES[badgeVariant]}`}>
+        <Badge variant={BADGE_TONES[badgeVariant]} size="sm" className="w-fit">
           {badge}
-        </span>
+        </Badge>
       )}
     </motion.div>
   );
@@ -132,13 +127,11 @@ function ChartCard({
   return (
     <motion.div
       {...fadeUp(delay)}
-      className={`rounded-2xl border-2 border-gray-200 bg-card p-5 shadow-sm ${full ? "col-span-full" : ""}`}
+      className={`rounded-2xl border border-border bg-card p-5 shadow-card ${full ? "col-span-full" : ""}`}
     >
       <div className="mb-5 flex items-center justify-between">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-content-muted">
-          {title}
-        </p>
-        <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+        <p className="text-overline uppercase text-content-muted">{title}</p>
+        <span className="h-1.5 w-1.5 rounded-full bg-primary-500" />
       </div>
       {children}
     </motion.div>
@@ -154,17 +147,17 @@ function CustomTooltip({
 }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-xl border-2 border-gray-200 bg-card px-3 py-2 text-xs shadow-xl">
+    <div className="rounded-xl border border-border bg-card px-3 py-2 text-xs shadow-xl">
       <p className="font-medium text-content-muted">{payload[0].name}</p>
-      <p className="text-base font-bold text-secondary">{payload[0].value}</p>
+      <p className="text-base font-bold text-content-dark">{payload[0].value}</p>
     </div>
   );
 }
 
 function AttendanceRing({ percentage }: { percentage: number }) {
   const data = [
-    { name: "Present", value: percentage, fill: "#00FFB9" },
-    { name: "Absent", value: 100 - percentage, fill: "#e5e7eb" },
+    { name: "Present", value: percentage, fill: chartTokens.status.success },
+    { name: "Absent", value: 100 - percentage, fill: chartTokens.grid },
   ];
   return (
     <div className="relative flex items-center justify-center">
@@ -186,7 +179,7 @@ function AttendanceRing({ percentage }: { percentage: number }) {
         </RadialBarChart>
       </ResponsiveContainer>
       <div className="absolute flex flex-col items-center">
-        <span className="text-[20px] font-bold text-secondary">{percentage}%</span>
+        <span className="text-[20px] font-bold text-content-dark">{percentage}%</span>
         <span className="text-[9px] font-semibold uppercase tracking-widest text-content-muted">
           Present
         </span>
@@ -204,7 +197,6 @@ export default function DashboardClient({ data }: Props) {
 
   const { keyMetrics, charts, insights } = data.data;
   const attendancePct = insights.attendanceOverview.presentPercentage;
-
 
   const metricCards = [
     {
@@ -250,65 +242,60 @@ export default function DashboardClient({ data }: Props) {
   const taskBarData = charts.taskStatus.data.map((item) => ({
     name: t(`taskStatus.${item.label}`) ?? item.label,
     value: item.value,
-    fill: BAR_COLORS[item.label] ?? "#00FFB9",
+    fill: BAR_COLORS[item.label] ?? chartTokens.status.done,
   }));
 
   return (
     <main className="min-h-screen bg-background">
-
       {/* HEADER */}
       <div className="mx-auto max-w-6xl px-4 pt-4">
         <motion.header
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45 }}
-          className="relative overflow-hidden rounded-3xl bg-secondary px-6 py-5"
-          style={{
-            boxShadow:
-              "0 8px 32px 0 rgba(0,0,40,0.38), 0 2px 8px 0 rgba(0,255,185,0.10)",
-          }}
+          className="relative overflow-hidden rounded-3xl bg-secondary px-6 py-5 shadow-lg"
         >
           {/* Animated orbs */}
           <motion.div
             className="pointer-events-none absolute -start-8 -top-8 h-40 w-40 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(0,255,185,0.18) 0%, transparent 70%)" }}
+            style={{ background: "radial-gradient(circle, rgb(0 196 150 / 0.18) 0%, transparent 70%)" }}
             animate={{ scale: [1, 1.18, 1], opacity: [0.7, 1, 0.7] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           />
           <motion.div
             className="pointer-events-none absolute -bottom-10 start-1/3 h-32 w-32 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(0,255,185,0.12) 0%, transparent 70%)" }}
+            style={{ background: "radial-gradient(circle, rgb(0 196 150 / 0.12) 0%, transparent 70%)" }}
             animate={{ scale: [1, 1.25, 1], opacity: [0.5, 0.9, 0.5] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
           />
           <motion.div
             className="pointer-events-none absolute -end-6 -top-6 h-36 w-36 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(0,204,148,0.14) 0%, transparent 70%)" }}
+            style={{ background: "radial-gradient(circle, rgb(0 163 124 / 0.14) 0%, transparent 70%)" }}
             animate={{ scale: [1, 1.2, 1], opacity: [0.6, 1, 0.6] }}
             transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
           />
           <motion.div
             className="pointer-events-none absolute bottom-0 end-1/4 h-24 w-24 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(0,255,185,0.09) 0%, transparent 70%)" }}
+            style={{ background: "radial-gradient(circle, rgb(0 196 150 / 0.09) 0%, transparent 70%)" }}
             animate={{ scale: [1, 1.3, 1], opacity: [0.4, 0.8, 0.4] }}
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
           />
 
           {/* Content */}
-          <div className="relative z-10 flex items-center justify-between">
+          <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-2xl border-2 border-primary/30 bg-primary/10 backdrop-blur-sm">
-                <LayoutDashboard size={18} className="text-primary" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-2xl border border-primary-400/30 bg-primary-400/10 backdrop-blur-sm">
+                <LayoutDashboard size={18} className="text-primary-300" />
               </div>
               <div>
                 <h1 className="text-[18px] font-semibold leading-none text-white">
                   {t("header.title1")}{" "}
-                  <span className="text-primary">{t("header.title2")}</span>
+                  <span className="text-primary-300">{t("header.title2")}</span>
                 </h1>
-                <p className="mt-1 text-[11px] text-white/40">{t("header.subtitle")}</p>
+                <p className="mt-1 text-[11px] text-white/50">{t("header.subtitle")}</p>
               </div>
             </div>
-            <span className="rounded-full border-2 border-primary/30 bg-primary/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-primary backdrop-blur-sm">
+            <span className="rounded-full border border-primary-400/30 bg-primary-400/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-widest text-primary-300 backdrop-blur-sm">
               {t("header.badge")}
             </span>
           </div>
@@ -316,7 +303,6 @@ export default function DashboardClient({ data }: Props) {
       </div>
 
       <div className="mx-auto max-w-6xl px-4 pb-12 pt-2">
-
         <SectionDivider label={t("sections.metrics")} />
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
@@ -328,17 +314,16 @@ export default function DashboardClient({ data }: Props) {
         <SectionDivider label={t("sections.charts")} />
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-
           <ChartCard title={t("charts.employeesByGender")} delay={0.1}>
             <div className="mb-4 flex flex-wrap gap-x-4 gap-y-2">
               {charts.employeesByGender.data.map((item, i) => (
                 <span key={i} className="flex items-center gap-2 text-[13px] text-content">
                   <span
                     className="h-2.5 w-2.5 rounded-sm border border-black/10"
-                    style={{ background: PIE_COLORS[i] }}
+                    style={{ background: PIE_COLORS[i % PIE_COLORS.length] }}
                   />
                   {t(`gender.${item.label}`)}{" "}
-                  <span className="font-semibold text-secondary">{item.value}</span>
+                  <span className="font-semibold text-content-dark">{item.value}</span>
                 </span>
               ))}
             </div>
@@ -354,7 +339,7 @@ export default function DashboardClient({ data }: Props) {
                   outerRadius={82}
                   paddingAngle={4}
                   strokeWidth={2}
-                  stroke="#f9fafb"
+                  stroke={chartTokens.surface}
                 >
                   {charts.employeesByGender.data.map((_, i) => (
                     <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
@@ -367,35 +352,35 @@ export default function DashboardClient({ data }: Props) {
 
           <motion.div
             {...fadeUp(0.15)}
-            className="rounded-2xl border-2 border-gray-200 bg-card p-5 shadow-sm"
+            className="rounded-2xl border border-border bg-card p-5 shadow-card"
           >
             <div className="mb-5 flex items-center justify-between">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-widest text-content-muted">
+                <p className="text-overline uppercase text-content-muted">
                   {t("metrics.attendanceRate")}
                 </p>
-                <p className="mt-0.5 text-[13px] font-semibold text-secondary">
+                <p className="mt-0.5 text-[13px] font-semibold text-content-dark">
                   {t("metrics.attendanceBadge")}
                 </p>
               </div>
-              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              <span className="h-1.5 w-1.5 rounded-full bg-primary-500" />
             </div>
             <div className="flex items-center justify-around">
               <AttendanceRing percentage={attendancePct} />
               <div className="flex flex-col gap-3">
-                <div className="rounded-xl border-2 border-primary/20 bg-primary-light px-5 py-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-widest text-secondary/60">
+                <div className="rounded-xl border border-primary-200 bg-primary-50 px-5 py-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-widest text-primary-700/70">
                     Present
                   </p>
-                  <p className="text-[26px] font-bold leading-none text-secondary">
+                  <p className="text-[26px] font-bold leading-none text-primary-800">
                     {attendancePct}%
                   </p>
                 </div>
-                <div className="rounded-xl border-2 border-gray-200 bg-background px-5 py-3">
+                <div className="rounded-xl border border-border bg-background px-5 py-3">
                   <p className="text-[10px] font-semibold uppercase tracking-widest text-content-muted">
                     Absent
                   </p>
-                  <p className="text-[26px] font-bold leading-none text-secondary">
+                  <p className="text-[26px] font-bold leading-none text-content-dark">
                     {100 - attendancePct}%
                   </p>
                 </div>
@@ -409,10 +394,10 @@ export default function DashboardClient({ data }: Props) {
                 <span key={i} className="flex items-center gap-2 text-[13px] text-content">
                   <span
                     className="h-2.5 w-2.5 rounded-sm border border-black/10"
-                    style={{ background: PIE_COLORS[i] }}
+                    style={{ background: PIE_COLORS[i % PIE_COLORS.length] }}
                   />
                   {t(`projectStatus.${item.label}`)}{" "}
-                  <span className="font-semibold text-secondary">{item.value}</span>
+                  <span className="font-semibold text-content-dark">{item.value}</span>
                 </span>
               ))}
             </div>
@@ -428,7 +413,7 @@ export default function DashboardClient({ data }: Props) {
                   outerRadius={82}
                   paddingAngle={4}
                   strokeWidth={2}
-                  stroke="#f9fafb"
+                  stroke={chartTokens.surface}
                 >
                   {charts.projectStatus.data.map((_, i) => (
                     <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
@@ -441,29 +426,29 @@ export default function DashboardClient({ data }: Props) {
 
           <motion.div
             {...fadeUp(0.25)}
-            className="flex flex-col justify-between rounded-2xl border-2 border-status-warning/30 bg-status-warning/5 p-5 shadow-sm"
+            className="flex flex-col justify-between rounded-2xl border border-warning-200 bg-warning-50/60 p-5 shadow-card"
           >
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[11px] font-semibold uppercase tracking-widest text-status-warning">
+                <span className="text-overline uppercase text-warning-700">
                   Overdue Tasks
                 </span>
-                <p className="mt-1 text-[44px] font-bold leading-none text-secondary">
+                <p className="mt-1 text-[44px] font-bold leading-none text-content-dark">
                   {insights.projectsOverview.overdueTasksCount}
                 </p>
               </div>
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-status-warning/30 bg-status-warning/10">
-                <AlertCircle size={18} className="text-status-warning" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-warning-200 bg-warning-100">
+                <AlertCircle size={18} className="text-warning-600" />
               </div>
             </div>
             <div className="mt-4 space-y-2">
               <div className="flex items-center justify-between text-[12px]">
                 <span className="text-content-muted">Total Tasks</span>
-                <span className="font-semibold text-secondary">{keyMetrics.totalTasks}</span>
+                <span className="font-semibold text-content-dark">{keyMetrics.totalTasks}</span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-gray-200">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-warning-100">
                 <div
-                  className="h-full rounded-full bg-status-warning transition-all"
+                  className="h-full rounded-full bg-warning-500 transition-all"
                   style={{
                     width: `${Math.min(
                       (insights.projectsOverview.overdueTasksCount / keyMetrics.totalTasks) * 100,
@@ -489,7 +474,7 @@ export default function DashboardClient({ data }: Props) {
                     style={{ background: item.fill }}
                   />
                   {item.name}{" "}
-                  <span className="font-semibold text-secondary">{item.value}</span>
+                  <span className="font-semibold text-content-dark">{item.value}</span>
                 </span>
               ))}
             </div>
@@ -497,19 +482,19 @@ export default function DashboardClient({ data }: Props) {
               <BarChart data={taskBarData} barSize={44}>
                 <XAxis
                   dataKey="name"
-                  tick={{ fill: "#6b7280", fontSize: 12, fontWeight: 500 }}
+                  tick={{ fill: chartTokens.axis, fontSize: 12, fontWeight: 500 }}
                   axisLine={false}
                   tickLine={false}
                 />
                 <YAxis
-                  tick={{ fill: "#6b7280", fontSize: 12 }}
+                  tick={{ fill: chartTokens.axis, fontSize: 12 }}
                   axisLine={false}
                   tickLine={false}
                   allowDecimals={false}
                 />
                 <Tooltip
                   content={<CustomTooltip />}
-                  cursor={{ fill: "rgba(0,0,40,0.04)", radius: 8 }}
+                  cursor={{ fill: "rgba(7, 11, 31, 0.04)", radius: 8 }}
                 />
                 <Bar dataKey="value" radius={[8, 8, 0, 0]}>
                   {taskBarData.map((entry, i) => (
@@ -519,7 +504,6 @@ export default function DashboardClient({ data }: Props) {
               </BarChart>
             </ResponsiveContainer>
           </ChartCard>
-
         </div>
       </div>
     </main>

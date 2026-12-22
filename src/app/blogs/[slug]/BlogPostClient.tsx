@@ -8,7 +8,7 @@ import { ArrowLeft, Clock, Calendar, Tag, ChevronRight } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-const DARK_BG = "bg-[#000028]";
+const DARK_BG = "bg-secondary";
 
 interface PostMeta {
     category: string;
@@ -150,7 +150,7 @@ export default function BlogPostClient({
                 </div>
 
                 {/* ARTICLE BODY */}
-                <div className="w-full bg-[#f8fafc] px-4 md:px-6 py-16 md:py-20">
+                <div className="w-full bg-background px-4 md:px-6 py-16 md:py-20">
                     <div className="max-w-3xl mx-auto">
                         {post.content?.map((section, i) => (
                             <motion.div
@@ -162,12 +162,12 @@ export default function BlogPostClient({
                                 className="mb-10"
                             >
                                 {section.heading && (
-                                    <h2 className="text-xl md:text-2xl font-extrabold text-[#0f172a] mb-4 flex items-center gap-3">
+                                    <h2 className="text-xl md:text-2xl font-extrabold text-content-dark mb-4 flex items-center gap-3">
                                         <span className="w-1.5 h-6 rounded-full bg-primary shrink-0" />
                                         {section.heading}
                                     </h2>
                                 )}
-                                <p className="text-[#334155] leading-[1.85] text-base md:text-[1.05rem]">
+                                <p className="text-content leading-[1.85] text-base md:text-[1.05rem]">
                                     {section.body}
                                 </p>
                             </motion.div>
@@ -175,8 +175,8 @@ export default function BlogPostClient({
 
                         {/* Tags footer */}
                         {post.tags?.length > 0 && (
-                            <div className="flex items-center gap-2 flex-wrap pt-8 border-t border-gray-100 mt-6">
-                                <span className="text-xs text-gray-400 font-bold mr-1">{tagsLabel}:</span>
+                            <div className="flex items-center gap-2 flex-wrap pt-8 border-t border-border mt-6">
+                                <span className="text-xs text-content-subtle font-bold mr-1">{tagsLabel}:</span>
                                 {post.tags.map((tag) => (
                                     <span key={tag} className="bg-primary/10 text-primary text-xs font-bold px-3 py-1.5 rounded-lg">
                                         #{tag}
@@ -189,9 +189,9 @@ export default function BlogPostClient({
 
                 {/* RELATED POSTS */}
                 {related.length > 0 && (
-                    <div className="w-full bg-white px-4 md:px-6 py-16 border-t border-gray-100">
+                    <div className="w-full bg-card px-4 md:px-6 py-16 border-t border-border">
                         <div className="max-w-4xl mx-auto">
-                            <h3 className="text-xl font-extrabold text-[#0f172a] mb-8">{relatedLabel}</h3>
+                            <h3 className="text-xl font-extrabold text-content-dark mb-8">{relatedLabel}</h3>
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                                 {related.map((rel, i) => (
                                     <motion.div
@@ -203,7 +203,7 @@ export default function BlogPostClient({
                                     >
                                         <Link
                                             href={`/blogs/${rel.slug}`}
-                                            className="group flex gap-4 p-4 rounded-2xl border border-gray-100 hover:border-primary/20 hover:shadow-md transition-all"
+                                            className="group flex gap-4 p-4 rounded-2xl border border-border hover:border-primary/20 hover:shadow-md transition-all"
                                         >
                                             <div className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0">
                                                 <Image
@@ -218,10 +218,10 @@ export default function BlogPostClient({
                                                 <span className="text-xs text-primary font-bold mb-1 capitalize">
                                                     {categoryLabels[rel.category]}
                                                 </span>
-                                                <p className="text-sm font-extrabold text-[#0f172a] leading-snug group-hover:text-primary transition-colors line-clamp-2">
+                                                <p className="text-sm font-extrabold text-content-dark leading-snug group-hover:text-primary transition-colors line-clamp-2">
                                                     {rel.title}
                                                 </p>
-                                                <span className="flex items-center gap-1 text-xs text-gray-400 mt-1.5">
+                                                <span className="flex items-center gap-1 text-xs text-content-subtle mt-1.5">
                                                     <Clock size={10} /> {rel.readingTime} {minReadLabel}
                                                 </span>
                                             </div>

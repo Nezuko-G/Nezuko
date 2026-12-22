@@ -2,25 +2,32 @@
 
 import { useTranslations } from "next-intl";
 import type { LeaveRequest } from "@/app/(hr-system)/leave/types/leave.dto";
+import { StatusBadge, type StatusTone } from "@/components/ui/badge";
 
 interface Props {
   status: LeaveRequest["status"];
 }
 
+const toneMap: Record<LeaveRequest["status"], StatusTone> = {
+  PENDING: "warning",
+  APPROVED: "success",
+  REJECTED: "error",
+  CANCELLED: "neutral",
+};
+
 export function LeaveStatusBadge({ status }: Props) {
   const t = useTranslations("leave.statusBadge");
 
-  const config = {
-    PENDING: { label: t("pending"), className: "bg-amber-50 text-amber-600 border-amber-200" },
-    APPROVED: { label: t("approved"), className: "bg-green-50 text-green-600 border-green-200" },
-    REJECTED: { label: t("rejected"), className: "bg-red-50 text-red-500 border-red-200" },
-    CANCELLED: { label: t("cancelled"), className: "bg-gray-100 text-gray-400 border-gray-200" },
+  const labels = {
+    PENDING: t("pending"),
+    APPROVED: t("approved"),
+    REJECTED: t("rejected"),
+    CANCELLED: t("cancelled"),
   };
 
-  const { label, className } = config[status];
   return (
-    <span className={`text-[11px] px-2.5 py-1 rounded-full font-medium border ${className}`}>
-      {label}
-    </span>
+    <StatusBadge tone={toneMap[status]} size="sm">
+      {labels[status]}
+    </StatusBadge>
   );
 }

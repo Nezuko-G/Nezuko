@@ -3,11 +3,12 @@
 import { useState, useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter, usePathname } from "next/navigation";
-import { ChevronDown, Menu, X, LogOut } from "lucide-react";
+import { Menu, X, LogOut, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { useTranslations, useLocale } from "next-intl";
 import { LanguageSwitcher } from "@/components/i18n/LanguageSwitcher";
 import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
 import { useAuthStore } from "@/hooks/useAuthStore";
 
 export default function Navbar() {
@@ -51,238 +52,210 @@ export default function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const navLinks = [
+    { href: "/blogs", label: t("blogs") },
+    { href: "/services", label: t("services") },
+    { href: "/pricing", label: t("pricing") },
+  ];
+
+  const navLinkClass = (href: string) => {
+    const active = pathname === href;
+    if (isScrolled) {
+      return cn(
+        "rounded-full px-3 py-1.5 transition-colors",
+        active
+          ? "bg-primary-50 text-primary-700"
+          : "text-content-dark/70 hover:text-primary-700",
+      );
+    }
+    return cn(
+      "rounded-full px-3 py-1.5 transition-colors",
+      active
+        ? "bg-white/10 text-primary-300"
+        : "text-white/80 hover:text-primary-300",
+    );
+  };
+
   return (
-    <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-7xl">
+    <div className="fixed left-1/2 top-4 z-50 w-[92%] max-w-7xl -translate-x-1/2">
       <nav
         className={cn(
-          "transition-all duration-300 px-4 md:px-8 py-3 md:py-4 flex items-center rounded-full",
+          "flex items-center rounded-full px-4 py-2.5 transition-all duration-300 md:px-6 md:py-3",
           isScrolled
-            ? "bg-card/90 backdrop-blur-md text-content shadow-lg border border-white/10"
-            : "bg-transparent text-white",
+            ? "glass-surface text-content-dark shadow-lg"
+            : "border border-transparent bg-transparent text-white",
         )}
       >
-        <div className="flex-1 flex justify-start">
+        <div className="flex flex-1 justify-start">
           <Link
-            href={`/`}
-            className="text-2xl md:text-2xl font-black tracking-tighter"
+            href="/"
+            className="group inline-flex items-center gap-1.5 text-xl font-extrabold tracking-tight md:text-2xl"
+            aria-label="Nezuko home"
           >
             NEZUKO
+            <span className="h-1.5 w-1.5 rounded-full bg-primary-400 transition-transform duration-300 group-hover:scale-150" />
           </Link>
         </div>
 
-        <div className="flex-1 flex justify-center">
-          <div className="hidden lg:flex items-center gap-8 font-bold text-sm uppercase tracking-wide">
-            <Link
-              href="/blogs"
-              className={cn(
-                "transition-colors",
-                pathname === "/blogs"
-                  ? "text-primary"
-                  : "hover:text-primary",
-              )}
-            >
-              {t("blogs")}
-            </Link>
-            <Link
-              href="/services"
-              className={cn(
-                "transition-colors",
-                pathname === "/services"
-                  ? "text-primary"
-                  : "hover:text-primary",
-              )}
-            >
-              {t("services")}
-            </Link>
-            <Link
-              href="/pricing"
-              className={cn(
-                "transition-colors",
-                pathname === "/pricing"
-                  ? "text-primary"
-                  : "hover:text-primary",
-              )}
-            >
-              {t("pricing")}
-            </Link>
+        <div className="flex flex-1 justify-center">
+          <div className="hidden items-center gap-1 text-xs font-bold uppercase tracking-wider lg:flex">
+            {navLinks.map((link) => (
+              <Link key={link.href} href={link.href} className={navLinkClass(link.href)}>
+                {link.label}
+              </Link>
+            ))}
           </div>
         </div>
 
-        <div className="flex-1 flex justify-end">
-          <div className="flex items-center gap-3 md:gap-6">
-          <div className="hidden md:block">
-            <LanguageSwitcher currentLocale={locale} />
-          </div>
-
-          {isHydrated ? (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.3 }}
-              className={token ? "hidden lg:flex items-center gap-1.5" : "hidden lg:block"}
-            >
-              {token ? (
-                <button
-                  onClick={handleLogout}
-                  className="font-bold text-xs hover:text-primary transition-colors uppercase flex items-center gap-1.5"
-                >
-                  <LogOut size={14} className="ltr:rotate-180"/>
-                  {t("logout")}
-                </button>
-              ) : (
-                <Link
-                  href="/login"
-                  className="font-bold text-xs hover:text-primary transition-colors uppercase"
-                >
-                  {t("login")}
-                </Link>
-              )}
-            </motion.div>
-          ) : (
-            <div className="hidden lg:flex items-center gap-1.5">
-              <div className="h-3.5 w-3.5 rounded bg-current/20 animate-pulse" />
-              <div className="h-3.5 w-14 rounded bg-current/20 animate-pulse" />
+        <div className="flex flex-1 justify-end">
+          <div className="flex items-center gap-2 md:gap-4">
+            <div className="hidden md:block">
+              <LanguageSwitcher currentLocale={locale} tone={isScrolled ? "light" : "dark"} />
             </div>
-          )}
 
-          {isHydrated ? (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.3 }}
-            >
-              {token ? (
+            {isHydrated ? (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.3 }}
+                className={token ? "hidden items-center lg:flex" : "hidden lg:block"}
+              >
+                {token ? (
+                  <button
+                    onClick={handleLogout}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 text-xs font-bold uppercase transition-colors",
+                      isScrolled
+                        ? "text-content-muted hover:text-primary-700"
+                        : "text-white/70 hover:text-primary-300",
+                    )}
+                  >
+                    <LogOut size={14} className="rtl:rotate-180" />
+                    {t("logout")}
+                  </button>
+                ) : (
+                  <Link
+                    href="/login"
+                    className={cn(
+                      "text-xs font-bold uppercase transition-colors",
+                      isScrolled
+                        ? "text-content-muted hover:text-primary-700"
+                        : "text-white/70 hover:text-primary-300",
+                    )}
+                  >
+                    {t("login")}
+                  </Link>
+                )}
+              </motion.div>
+            ) : (
+              <div className="hidden items-center gap-1.5 lg:flex">
+                <div className="h-3.5 w-3.5 animate-pulse rounded bg-current/20" />
+                <div className="h-3.5 w-14 animate-pulse rounded bg-current/20" />
+              </div>
+            )}
+
+            {isHydrated ? (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.3 }}
+              >
                 <Link
-                  href="/profile"
-                  className="bg-primary hover:bg-primary/90 text-secondary font-black py-2 px-3 md:py-3 md:px-6 rounded-full transition-all active:scale-95 text-[11px] md:text-xs text-nowrap wrap-break-word"
+                  href={token ? "/profile" : "/book-demo"}
+                  className={buttonVariants({
+                    size: "sm",
+                    shape: "pill",
+                    className: "text-xs font-bold",
+                  })}
                 >
-                  {t("hr_system")}
+                  {token ? t("hr_system") : t("demo")}
+                  <ArrowUpRight className="h-3.5 w-3.5" />
                 </Link>
-              ) : (
-                <Link
-                  href="/book-demo"
-                  className="bg-primary hover:bg-primary/90 text-secondary font-black py-2 px-3 md:py-3 md:px-6 rounded-full transition-all active:scale-95 text-[11px] md:text-xs text-nowrap wrap-break-word"
-                >
-                  {t("demo")}
-                </Link>
+              </motion.div>
+            ) : (
+              <div className="h-9 w-24 animate-pulse rounded-full bg-current/20 md:w-32" />
+            )}
+
+            <button
+              type="button"
+              aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isMobileMenuOpen}
+              className={cn(
+                "rounded-full p-1.5 transition-colors lg:hidden",
+                isScrolled ? "hover:bg-surface-muted" : "hover:bg-white/10",
               )}
-            </motion.div>
-          ) : (
-            <div className="h-9 md:h-12 w-24 md:w-32 rounded-full bg-current/20 animate-pulse" />
-          )}
-          <button
-            className="lg:hidden p-1"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            >
+              {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
         </div>
       </nav>
 
       <div
         className={cn(
-          "absolute top-[110%] left-0 w-full bg-secondary/50 backdrop-blur-xl border border-white/10 rounded-3xl p-6 flex flex-col items-center gap-6 transition-all duration-300 lg:hidden origin-top shadow-2xl",
+          "absolute left-0 top-[110%] w-full origin-top flex-col items-center gap-5 rounded-3xl border border-white/10 bg-secondary/90 p-6 shadow-2xl backdrop-blur-xl transition-all duration-300 lg:hidden",
           isMobileMenuOpen
-            ? "opacity-100 scale-100 translate-y-0"
-            : "opacity-0 scale-95 -translate-y-4 pointer-events-none",
+            ? "flex translate-y-0 scale-100 opacity-100"
+            : "pointer-events-none flex -translate-y-4 scale-95 opacity-0",
         )}
       >
-        <Link
-          href="/blogs"
-          className={cn(
-            "font-bold transition-colors",
-            pathname === "/blogs"
-              ? "text-primary"
-              : "text-white hover:text-primary",
-          )}
-          onClick={() => setIsMobileMenuOpen(false)}
-        >
-          {t("blogs")}
-        </Link>
-        <Link
-          href="/services"
-          className={cn(
-            "font-bold transition-colors",
-            pathname === "/services"
-              ? "text-primary"
-              : "text-white hover:text-primary",
-          )}
-          onClick={() => setIsMobileMenuOpen(false)}
-        >
-          {t("services")}
-        </Link>
-        <Link
-          href="/pricing"
-          className={cn(
-            "font-bold transition-colors",
-            pathname === "/pricing"
-              ? "text-primary"
-              : "text-white hover:text-primary",
-          )}
-          onClick={() => setIsMobileMenuOpen(false)}
-        >
-          {t("pricing")}
-        </Link>
-        {isHydrated ? (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.3 }}
-          >
-            {token ? (
-              <button
-                onClick={() => {
-                  handleLogout();
-                  setIsMobileMenuOpen(false);
-                }}
-                className="font-bold text-white flex items-center gap-1.5"
-              >
-                <LogOut size={14} /> Logout
-              </button>
-            ) : (
-              <Link
-                href="/login"
-                className="font-bold text-white"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {t("login")}
-              </Link>
+        {navLinks.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            className={cn(
+              "text-sm font-bold transition-colors",
+              pathname === link.href
+                ? "text-primary-300"
+                : "text-white/80 hover:text-primary-300",
             )}
-          </motion.div>
-        ) : (
-          <div className="flex items-center gap-1.5">
-            <div className="h-3.5 w-3.5 rounded bg-current/20 animate-pulse" />
-            <div className="h-3.5 w-14 rounded bg-current/20 animate-pulse" />
-          </div>
-        )}
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            {link.label}
+          </Link>
+        ))}
 
         {isHydrated ? (
           token ? (
-            <Link
-              href="/profile"
-              className="bg-primary hover:bg-primary/90 text-secondary font-black py-2.5 px-6 rounded-full transition-all active:scale-95 text-xs text-nowrap"
-              onClick={() => setIsMobileMenuOpen(false)}
+            <button
+              onClick={() => {
+                handleLogout();
+                setIsMobileMenuOpen(false);
+              }}
+              className="flex items-center gap-1.5 text-sm font-bold text-white/80 transition-colors hover:text-primary-300"
             >
-              {t("hr_system")}
-            </Link>
+              <LogOut size={14} className="rtl:rotate-180" />
+              {t("logout")}
+            </button>
           ) : (
             <Link
-              href="/book-demo"
-              className="bg-primary hover:bg-primary/90 text-secondary font-black py-2.5 px-6 rounded-full transition-all active:scale-95 text-xs text-nowrap"
+              href="/login"
+              className="text-sm font-bold text-white/80 transition-colors hover:text-primary-300"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              {t("demo")}
+              {t("login")}
             </Link>
           )
         ) : null}
 
-        <div className="pt-2 w-full flex justify-center border-t border-white/10">
-          <LanguageSwitcher currentLocale={locale} />
+        {isHydrated ? (
+          <Link
+            href={token ? "/profile" : "/book-demo"}
+            className={buttonVariants({ size: "sm", shape: "pill" })}
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            {token ? t("hr_system") : t("demo")}
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        ) : null}
+
+        <div className="flex w-full justify-center border-t border-white/10 pt-4">
+          <LanguageSwitcher currentLocale={locale} tone="dark" />
         </div>
       </div>
     </div>
