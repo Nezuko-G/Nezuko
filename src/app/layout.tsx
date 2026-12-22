@@ -1,10 +1,25 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans, IBM_Plex_Sans_Arabic } from "next/font/google";
 import "./globals.css";
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getMessages } from 'next-intl/server'
 import { getDir } from '@/i18n/routing'
 import { Providers } from '@/components/providers/Providers'
 import { LocaleProvider } from '@/components/i18n/LocaleProvider'
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const plexArabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic", "latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-plex-arabic",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -44,6 +59,15 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f8fa" },
+    { media: "(prefers-color-scheme: dark)", color: "#070b1f" },
+  ],
+  width: "device-width",
+  initialScale: 1,
+};
+
 export default async function RootLayout({
   children,
 }: {
@@ -54,9 +78,14 @@ export default async function RootLayout({
   const dir = getDir(locale)
 
   return (
-    <html lang={locale} dir={dir} suppressHydrationWarning>
+    <html
+      lang={locale}
+      dir={dir}
+      suppressHydrationWarning
+      className={`${jakarta.variable} ${plexArabic.variable}`}
+    >
       <head />
-      <body className="antialiased">
+      <body className="min-h-screen bg-background font-sans text-content antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Providers>
             <LocaleProvider>
