@@ -4,6 +4,7 @@ import { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import { Search, X } from "lucide-react";
 import { useDebounce } from "use-debounce";
 import { AnimatePresence, motion } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 interface SelectWithSearchProps<T> {
   label?: string;
@@ -140,15 +141,18 @@ export function SelectWithSearch<T>({
   }, [activeIndex, focused]);
 
   return (
-    <div className="flex flex-col gap-1.5 relative" ref={containerRef}>
+    <div className="relative flex flex-col gap-1.5" ref={containerRef}>
       {label && (
-        <label className="text-xs font-medium text-gray-600">
-          {label} <span className="text-red-400">*</span>
+        <label className="text-xs font-semibold text-content-dark">
+          {label} <span className="text-error-500">*</span>
         </label>
       )}
 
       <div className="relative">
-        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+        <Search
+          size={14}
+          className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-content-subtle"
+        />
         <input
           ref={inputRef}
           type="text"
@@ -156,10 +160,15 @@ export function SelectWithSearch<T>({
           value={query}
           onChange={(e) => handleInputChange(e.target.value)}
           onFocus={open}
-           onBlur={close}
-          className={`w-full border rounded-lg pl-9 pr-8 py-2 text-sm outline-none transition-all
-            ${error ? "border-red-300 bg-red-50" : "border-gray-200"}
-            ${focused ? "ring-2 ring-primary/30 border-primary" : ""}`}
+          onBlur={close}
+          aria-invalid={Boolean(error) || undefined}
+          className={cn(
+            "w-full rounded-xl border bg-card py-2 pe-8 ps-9 text-sm text-content-dark shadow-xs outline-none transition-all placeholder:text-content-subtle",
+            "hover:border-border-strong focus:border-primary-500 focus:ring-2 focus:ring-primary-500/25",
+            error
+              ? "border-error-400 bg-error-50/40 focus:border-error-500 focus:ring-error-500/20"
+              : "border-border-strong",
+          )}
         />
         {(query || value) && (
           <button
@@ -170,7 +179,8 @@ export function SelectWithSearch<T>({
               ignoreNextFocusRef.current = true;
             }}
             onClick={clear}
-            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+            aria-label="Clear selection"
+            className="absolute end-2.5 top-1/2 -translate-y-1/2 text-content-subtle transition-colors hover:text-content-dark"
           >
             <X size={14} />
           </button>
@@ -184,11 +194,11 @@ export function SelectWithSearch<T>({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.12 }}
-            className="absolute z-50 left-0 top-full mt-1 w-65 bg-white border border-gray-200 rounded-xl shadow-xl overflow-hidden"
+            className="absolute start-0 top-full z-[30] mt-1 w-full min-w-64 overflow-hidden rounded-xl border border-border bg-card shadow-lg"
           >
-            <div ref={listRef} className="max-h-50 overflow-y-auto">
+            <div ref={listRef} className="max-h-52 overflow-y-auto p-1">
               {filtered.length === 0 && debouncedQuery.trim() ? (
-                <div className="px-3 py-4 text-sm text-gray-400 text-center">
+                <div className="px-3 py-4 text-center text-sm text-content-subtle">
                   {noResultsText}
                 </div>
               ) : (
@@ -202,10 +212,13 @@ export function SelectWithSearch<T>({
                       type="button"
                       onClick={() => select(val)}
                       onMouseEnter={() => setActiveIndex(i)}
-                      className={`w-full text-left px-3 py-2 text-sm transition-colors
-                        ${isActive ? "bg-primary/5" : ""}
-                        ${isSelected ? "font-semibold text-primary" : "text-gray-700"}
-                        ${i !== filtered.length - 1 ? "border-b border-gray-50" : ""}`}
+                      className={cn(
+                        "w-full rounded-lg px-3 py-2 text-start text-sm transition-colors",
+                        isActive && "bg-primary-50",
+                        isSelected
+                          ? "font-semibold text-primary-700"
+                          : "text-content-dark",
+                      )}
                     >
                       {getOptionLabel(opt)}
                     </button>
@@ -217,7 +230,7 @@ export function SelectWithSearch<T>({
         )}
       </AnimatePresence>
 
-      {error && <span className="text-xs text-red-500">{error}</span>}
+      {error && <span className="text-xs font-medium text-error-600">{error}</span>}
     </div>
   );
 }

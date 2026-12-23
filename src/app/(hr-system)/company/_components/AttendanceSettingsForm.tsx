@@ -10,7 +10,13 @@ import type { UpdateAttendanceSettingsRequest } from "../types/company.dto";
 import { useAuthStore } from "@/hooks/useAuthStore";
 import { Button } from "@/components/ui/button";
 import Toggle from "@/components/ui/toggle";
-import { MapPin, Loader2 as Spinner } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
+import { Select } from "@/components/ui/select";
+import { Alert } from "@/components/ui/alert";
+import { cn } from "@/lib/utils";
+import { MapPin } from "lucide-react";
 
 const EDIT_ROLES = ["HR_ADMIN"];
 
@@ -144,46 +150,41 @@ export default function AttendanceSettingsForm() {
   };
 
   if (isLoading) {
-    return <div className="text-content-muted p-6">{t("states.loading")}</div>;
+    return <div className="p-6 text-content-muted">{t("states.loading")}</div>;
   }
-
-  const labelClass = "block text-sm font-medium text-content mb-1";
-  const inputClass =
-    "w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-content focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed";
-  const fieldRow = "grid grid-cols-1 md:grid-cols-2 gap-4";
 
   return (
     <div className="space-y-8">
       {/* ── Work Schedule ── */}
-      <div className="rounded-xl border border-gray-200 bg-card p-6">
-        <h3 className="text-base font-semibold text-content-dark mb-4">{t("sections.workSchedule")}</h3>
-        <div className={fieldRow}>
-          <div>
-            <label className={labelClass}>{t("fields.workDayStart")}</label>
-            <input
+      <Card className="p-5 sm:p-6">
+        <h3 className="mb-4 text-title-sm font-semibold text-content-dark">
+          {t("sections.workSchedule")}
+        </h3>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <Field label={t("fields.workDayStart")}>
+            <Input
               type="time"
-              className={inputClass}
               value={form.workDayStart}
               onChange={(e) => update("workDayStart", e.target.value)}
               disabled={!canEdit}
             />
-          </div>
-          <div>
-            <label className={labelClass}>{t("fields.workDayEnd")}</label>
-            <input
+          </Field>
+          <Field label={t("fields.workDayEnd")}>
+            <Input
               type="time"
-              className={inputClass}
               value={form.workDayEnd}
               onChange={(e) => update("workDayEnd", e.target.value)}
               disabled={!canEdit}
             />
-          </div>
+          </Field>
         </div>
-      </div>
+      </Card>
 
       {/* ── Working Days ── */}
-      <div className="rounded-xl border border-gray-200 bg-card p-6">
-        <h3 className="text-base font-semibold text-content-dark mb-4">{t("sections.workingDays")}</h3>
+      <Card className="p-5 sm:p-6">
+        <h3 className="mb-4 text-title-sm font-semibold text-content-dark">
+          {t("sections.workingDays")}
+        </h3>
         <div className="flex flex-wrap gap-2">
           {[0, 1, 2, 3, 4, 5, 6].map((i) => {
             const active = form.workingDays.includes(i);
@@ -192,160 +193,171 @@ export default function AttendanceSettingsForm() {
                 key={i}
                 type="button"
                 disabled={!canEdit}
+                aria-pressed={active}
                 onClick={() => toggleDay(i)}
-                className={`h-10 w-10 rounded-full text-sm font-bold transition-colors ${
+                className={cn(
+                  "h-10 w-10 rounded-full text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40",
                   active
-                    ? "bg-primary text-secondary"
-                    : "bg-gray-100 text-content-muted hover:bg-gray-200"
-                } disabled:cursor-not-allowed`}
+                    ? "bg-primary-500 text-secondary shadow-brand-sm"
+                    : "bg-surface-muted text-content-muted hover:bg-neutral-200 hover:text-content-dark",
+                  "disabled:cursor-not-allowed disabled:opacity-50",
+                )}
               >
                 {t(`days.${i}`)}
               </button>
             );
           })}
         </div>
-      </div>
+      </Card>
 
       {/* ── Grace Periods ── */}
-      <div className="rounded-xl border border-gray-200 bg-card p-6">
-        <h3 className="text-base font-semibold text-content-dark mb-4">{t("sections.gracePeriods")}</h3>
-        <div className={fieldRow}>
+      <Card className="p-5 sm:p-6">
+        <h3 className="mb-4 text-title-sm font-semibold text-content-dark">
+          {t("sections.gracePeriods")}
+        </h3>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {graceFields.map(({ key, labelKey, min, max }) => (
-            <div key={key}>
-              <label className={labelClass}>{t(`fields.${labelKey}`)}</label>
-              <input
+            <Field key={key} label={t(`fields.${labelKey}`)}>
+              <Input
                 type="number"
                 min={min}
                 max={max}
-                className={inputClass}
                 value={form[key] as number}
                 onChange={(e) => update(key, Number(e.target.value))}
                 disabled={!canEdit}
               />
-            </div>
+            </Field>
           ))}
         </div>
-      </div>
+      </Card>
 
       {/* ── Rounding ── */}
-      <div className="rounded-xl border border-gray-200 bg-card p-6">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-base font-semibold text-content-dark">{t("sections.rounding")}</h3>
+      <Card className="p-5 sm:p-6">
+        <div className="mb-4 flex items-center justify-between">
+          <h3 className="text-title-sm font-semibold text-content-dark">
+            {t("sections.rounding")}
+          </h3>
           <Toggle
             checked={form.roundingEnabled}
             onChange={(v) => update("roundingEnabled", v)}
             disabled={!canEdit}
+            label={t("sections.rounding")}
           />
         </div>
         {form.roundingEnabled && (
-          <div className="max-w-xs">
-            <label className={labelClass}>{t("fields.roundingInterval")}</label>
-            <select
+          <Field label={t("fields.roundingInterval")} className="max-w-xs">
+            <Select
               value={form.roundingMinutes}
               onChange={(e) => update("roundingMinutes", Number(e.target.value) as FormState["roundingMinutes"])}
               disabled={!canEdit}
-              className={inputClass}
             >
               <option value={5}>5</option>
               <option value={10}>10</option>
               <option value={15}>15</option>
               <option value={30}>30</option>
-            </select>
-          </div>
+            </Select>
+          </Field>
         )}
-      </div>
+      </Card>
 
       {/* ── Biometric ── */}
-      <div className="rounded-xl border border-gray-200 bg-card p-6">
+      <Card className="p-5 sm:p-6">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-semibold text-content-dark">{t("sections.biometric")}</h3>
+          <h3 className="text-title-sm font-semibold text-content-dark">
+            {t("sections.biometric")}
+          </h3>
           <Toggle
             checked={form.requireBiometric}
             onChange={(v) => update("requireBiometric", v)}
             disabled={!canEdit}
+            label={t("sections.biometric")}
           />
         </div>
-      </div>
+      </Card>
 
       {/* ── Location Attendance ── */}
-      <div className="rounded-xl border border-gray-200 bg-card p-6">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-base font-semibold text-content-dark">{t("sections.locationAttendance")}</h3>
+      <Card className="p-5 sm:p-6">
+        <div className="mb-4 flex items-center justify-between">
+          <h3 className="text-title-sm font-semibold text-content-dark">
+            {t("sections.locationAttendance")}
+          </h3>
           <Toggle
             checked={form.locationAttendanceEnabled}
             onChange={(v) => update("locationAttendanceEnabled", v)}
             disabled={!canEdit}
+            label={t("sections.locationAttendance")}
           />
         </div>
         {form.locationAttendanceEnabled && (
-          <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+          <div className="flex items-center justify-between border-t border-border pt-3">
             <label className="text-sm text-content">{t("fields.requireLocation")}</label>
             <Toggle
               checked={form.requireLocation}
               onChange={(v) => update("requireLocation", v)}
               disabled={!canEdit}
+              label={t("fields.requireLocation")}
             />
           </div>
         )}
-      </div>
+      </Card>
 
       {/* ── Geofence ── */}
-      <div className="rounded-xl border border-gray-200 bg-card p-6">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className="text-base font-semibold text-content-dark">{t("sections.geofence")}</h3>
+      <Card className="p-5 sm:p-6">
+        <div className="mb-4 flex items-center justify-between">
+          <h3 className="text-title-sm font-semibold text-content-dark">
+            {t("sections.geofence")}
+          </h3>
           <Toggle
             checked={form.geofenceEnabled}
             onChange={(v) => update("geofenceEnabled", v)}
             disabled={!canEdit}
+            label={t("sections.geofence")}
           />
         </div>
         {form.geofenceEnabled && (
           <>
-            <div className="flex items-center gap-2 mb-3">
+            <div className="mb-4 flex flex-wrap items-center gap-3">
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 disabled={!canEdit || geoLoading}
+                loading={geoLoading}
                 onClick={getCurrentPosition}
+                leftIcon={<MapPin size={14} />}
               >
-                {geoLoading ? (
-                  <Spinner size={14} className="animate-spin" />
-                ) : (
-                  <MapPin size={14} />
-                )}
                 {t("buttons.getLocation")}
               </Button>
-              {geoError && (
-                <span className="text-xs text-status-error">{geoError}</span>
-              )}
             </div>
-            <div className={fieldRow}>
+            {geoError && (
+              <Alert variant="error" className="mb-4">
+                {geoError}
+              </Alert>
+            )}
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {geofenceFields.map(({ key, labelKey, min, step }) => (
-                <div key={key}>
-                  <label className={labelClass}>{t(`fields.${labelKey}`)}</label>
-                  <input
+                <Field key={key} label={t(`fields.${labelKey}`)}>
+                  <Input
                     type="number"
                     step={step}
                     min={min}
-                    className={inputClass}
                     value={form[key] as number}
                     onChange={(e) => update(key, Number(e.target.value))}
                     disabled={!canEdit}
                   />
-                </div>
+                </Field>
               ))}
             </div>
           </>
         )}
-      </div>
+      </Card>
 
       {canEdit && (
         <div className="flex items-center justify-between">
           <Button type="button" variant="outline" onClick={resetToDefaults}>
             {t("buttons.reset")}
           </Button>
-          <Button onClick={handleSave} disabled={updateMutation.isPending}>
+          <Button onClick={handleSave} loading={updateMutation.isPending}>
             {updateMutation.isPending ? t("buttons.saving") : t("buttons.save")}
           </Button>
         </div>

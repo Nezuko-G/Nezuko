@@ -17,10 +17,11 @@ export default function LangSwitcher() {
 
     return (
         <button
+            type="button"
             onClick={toggle}
-            className="flex items-center gap-2 text-sm text-gray-600 hover:text-black"
+            className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-semibold text-content-muted transition-colors hover:border-primary-300 hover:text-primary-700"
         >
-            <Globe size={16} />
+            <Globe size={14} />
             <span>{locale === 'ar' ? 'English' : 'عربي'}</span>
         </button>
     )

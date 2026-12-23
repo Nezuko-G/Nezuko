@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useContext, useState, useCallback, type ReactNode } from "react";
-import { X } from "lucide-react";
+import { AlertCircle, CheckCircle2, Info, X } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export type ToastType = "success" | "error" | "info";
 
@@ -58,7 +59,10 @@ function ToastContainer({ toasts, onRemove }: { toasts: Toast[]; onRemove: (id: 
   if (toasts.length === 0) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-100 flex flex-col gap-2 pointer-events-none">
+    <div
+      aria-live="polite"
+      className="pointer-events-none fixed bottom-6 end-6 z-[80] flex flex-col gap-2"
+    >
       {toasts.map((toast) => (
         <ToastItem key={toast.id} toast={toast} onRemove={onRemove} />
       ))}
@@ -66,23 +70,41 @@ function ToastContainer({ toasts, onRemove }: { toasts: Toast[]; onRemove: (id: 
   );
 }
 
+const toastStyles: Record<ToastType, { wrapper: string; icon: ReactNode }> = {
+  success: {
+    wrapper: "border-success-200 bg-card text-content-dark",
+    icon: <CheckCircle2 className="h-4.5 w-4.5 text-success-600" />,
+  },
+  error: {
+    wrapper: "border-error-200 bg-card text-content-dark",
+    icon: <AlertCircle className="h-4.5 w-4.5 text-error-600" />,
+  },
+  info: {
+    wrapper: "border-info-200 bg-card text-content-dark",
+    icon: <Info className="h-4.5 w-4.5 text-info-600" />,
+  },
+};
+
 function ToastItem({ toast, onRemove }: { toast: Toast; onRemove: (id: string) => void }) {
-  const colors = {
-    success: "bg-green-500 text-white",
-    error: "bg-red-500 text-white",
-    info: "bg-gray-800 text-white",
-  };
+  const style = toastStyles[toast.type];
 
   return (
     <div
-      className={`pointer-events-auto px-4 py-3 rounded-lg shadow-lg flex items-center gap-3 min-w-70 max-w-100 animate-slideIn ${colors[toast.type]}`}
+      role="status"
+      className={cn(
+        "pointer-events-auto flex min-w-72 max-w-100 animate-slideIn items-center gap-3 rounded-xl border px-4 py-3 shadow-lg",
+        style.wrapper,
+      )}
     >
+      <span className="shrink-0">{style.icon}</span>
       <span className="flex-1 text-sm font-medium">{toast.message}</span>
       <button
+        type="button"
         onClick={() => onRemove(toast.id)}
-        className="p-1 hover:opacity-70 transition-opacity"
+        aria-label="Dismiss notification"
+        className="rounded-md p-1 text-content-subtle transition-colors hover:bg-surface-muted hover:text-content-dark"
       >
-        <X size={14} />
+        <X className="h-3.5 w-3.5" />
       </button>
     </div>
   );

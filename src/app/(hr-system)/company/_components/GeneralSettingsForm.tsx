@@ -6,41 +6,12 @@ import { useGeneralSettings, useUpdateGeneralSettings } from "../hooks/useCompan
 import type { UpdateGeneralSettingsRequest } from "../types/company.dto";
 import { useAuthStore } from "@/hooks/useAuthStore";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Field } from "@/components/ui/field";
+import { Select } from "@/components/ui/select";
+import { SegmentedControl } from "@/components/ui/tabs";
 
 const EDIT_ROLES = ["HR_ADMIN"];
-
-type SegmentedProps<T extends string> = {
-  label: string;
-  options: { value: T; label: string }[];
-  value: T;
-  onChange: (v: T) => void;
-  disabled: boolean;
-};
-
-function SegmentedControl<T extends string>({ label, options, value, onChange, disabled }: SegmentedProps<T>) {
-  return (
-    <div>
-      <label className="block text-sm font-medium text-content mb-2">{label}</label>
-      <div className="inline-flex rounded-lg border border-gray-200 overflow-hidden">
-        {options.map((opt) => (
-          <button
-            key={opt.value}
-            type="button"
-            disabled={disabled}
-            onClick={() => onChange(opt.value)}
-            className={`px-4 py-2 text-sm font-medium transition-colors ${
-              value === opt.value
-                ? "bg-primary text-secondary"
-                : "bg-white text-content hover:bg-gray-50"
-            } disabled:cursor-not-allowed`}
-          >
-            {opt.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 export default function GeneralSettingsForm() {
   const t = useTranslations("company.generalSettings");
@@ -66,7 +37,7 @@ export default function GeneralSettingsForm() {
   };
 
   if (isLoading) {
-    return <div className="text-content-muted p-6">{t("states.loading")}</div>;
+    return <div className="p-6 text-content-muted">{t("states.loading")}</div>;
   }
 
   const fyStart = new Date(2024, fiscalYearStart - 1, 1);
@@ -76,53 +47,58 @@ export default function GeneralSettingsForm() {
 
   return (
     <div className="space-y-8">
-      <div className="rounded-xl border border-gray-200 bg-card p-6 space-y-6">
-        <h3 className="text-base font-semibold text-content-dark">{t("sectionTitle")}</h3>
+      <Card className="space-y-6 p-5 sm:p-6">
+        <h3 className="text-title-sm font-semibold text-content-dark">{t("sectionTitle")}</h3>
 
-        <SegmentedControl
-          label={t("fields.language")}
-          options={[
-            { value: "ar", label: t("languages.ar") },
-            { value: "en", label: t("languages.en") },
-          ]}
-          value={language}
-          onChange={setLanguage}
-          disabled={!canEdit}
-        />
+        <div className="space-y-2">
+          <p className="text-sm font-semibold text-content-dark">{t("fields.language")}</p>
+          <SegmentedControl
+            options={[
+              { value: "ar", label: t("languages.ar") },
+              { value: "en", label: t("languages.en") },
+            ]}
+            value={language}
+            onChange={setLanguage}
+            disabled={!canEdit}
+            ariaLabel={t("fields.language")}
+          />
+        </div>
 
-        <SegmentedControl
-          label={t("fields.dateFormat")}
-          options={[
-            { value: "DD/MM/YYYY", label: t("dateFormats.DD/MM/YYYY") },
-            { value: "MM/DD/YYYY", label: t("dateFormats.MM/DD/YYYY") },
-            { value: "YYYY-MM-DD", label: t("dateFormats.YYYY-MM-DD") },
-          ]}
-          value={dateFormat}
-          onChange={setDateFormat}
-          disabled={!canEdit}
-        />
+        <div className="space-y-2">
+          <p className="text-sm font-semibold text-content-dark">{t("fields.dateFormat")}</p>
+          <SegmentedControl
+            options={[
+              { value: "DD/MM/YYYY", label: t("dateFormats.DD/MM/YYYY") },
+              { value: "MM/DD/YYYY", label: t("dateFormats.MM/DD/YYYY") },
+              { value: "YYYY-MM-DD", label: t("dateFormats.YYYY-MM-DD") },
+            ]}
+            value={dateFormat}
+            onChange={setDateFormat}
+            disabled={!canEdit}
+            ariaLabel={t("fields.dateFormat")}
+          />
+        </div>
 
-        <div>
-          <label className="block text-sm font-medium text-content mb-2">{t("fields.fiscalYearStart")}</label>
-          <select
+        <Field
+          label={t("fields.fiscalYearStart")}
+          hint={t("fiscalYearHint", { start: fyStartLabel, end: fyEndLabel })}
+          className="max-w-xs"
+        >
+          <Select
             value={fiscalYearStart}
             onChange={(e) => setFiscalYearStart(Number(e.target.value))}
             disabled={!canEdit}
-            className="w-full max-w-xs rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-content focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
               <option key={n} value={n}>{t(`months.${n}`)}</option>
             ))}
-          </select>
-          <p className="mt-1 text-xs text-content-muted">
-            {t("fiscalYearHint", { start: fyStartLabel, end: fyEndLabel })}
-          </p>
-        </div>
-      </div>
+          </Select>
+        </Field>
+      </Card>
 
       {canEdit && (
         <div className="flex justify-end">
-          <Button onClick={handleSave} disabled={updateMutation.isPending}>
+          <Button onClick={handleSave} loading={updateMutation.isPending}>
             {updateMutation.isPending ? t("buttons.saving") : t("buttons.save")}
           </Button>
         </div>

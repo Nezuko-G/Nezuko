@@ -17,8 +17,8 @@ import {
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-const DARK_BG = "bg-[#000028]";
-const LIGHT_BG = "bg-[#f8fafc]";
+const DARK_BG = "bg-secondary";
+const LIGHT_BG = "bg-background";
 
 function Section({
   dark = false,
@@ -263,15 +263,15 @@ export default function BlogsPage() {
                   onClick={() => setActiveCategory(cat)}
                   className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold transition-all ${
                     activeCategory === cat
-                      ? "bg-primary text-white shadow-lg shadow-primary/20"
-                      : "bg-white border border-gray-100 text-gray-500 hover:border-primary/30 hover:text-primary"
+                      ? "bg-primary text-secondary shadow-lg shadow-primary/20"
+                      : "bg-white border border-border text-content-muted hover:border-primary/30 hover:text-primary"
                   }`}
                 >
                   {cat !== "all" && <Tag size={11} />}
                   {categoryLabels[cat]}
                 </button>
               ))}
-              <span className="ml-auto text-xs text-gray-400 font-medium">
+              <span className="ml-auto text-xs text-content-subtle font-medium">
                 {filtered.length} {t("results")}
               </span>
             </div>
@@ -284,7 +284,7 @@ export default function BlogsPage() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="text-center py-24 text-gray-400"
+                  className="text-center py-24 text-content-subtle"
                 >
                   <p className="text-xl font-bold mb-2">
                     {t("noResults.title")}
@@ -319,7 +319,7 @@ export default function BlogsPage() {
                             href={`/blogs/${post.slug}`}
                             className="group block h-full"
                           >
-                            <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden h-full flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                            <div className="bg-card rounded-3xl border border-border shadow-sm overflow-hidden h-full flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                               <div className="relative h-48 overflow-hidden">
                                 <Image
                                   src={post.coverImg}
@@ -335,7 +335,7 @@ export default function BlogsPage() {
                                 </div>
                               </div>
                               <div className="p-6 flex flex-col flex-1">
-                                <div className="flex items-center gap-3 text-xs text-gray-400 mb-3">
+                                <div className="flex items-center gap-3 text-xs text-content-subtle mb-3">
                                   <span className="flex items-center gap-1">
                                     <Clock size={11} />
                                     {post.readingTime} {t("minRead")}
@@ -343,10 +343,10 @@ export default function BlogsPage() {
                                   <span>·</span>
                                   <span>{data.date}</span>
                                 </div>
-                                <h3 className="font-extrabold text-[#0f172a] text-base leading-snug mb-2 group-hover:text-primary transition-colors">
+                                <h3 className="font-extrabold text-content-dark text-base leading-snug mb-2 group-hover:text-primary transition-colors">
                                   {data.title}
                                 </h3>
-                                <p className="text-sm text-gray-500 leading-relaxed flex-1 mb-5 line-clamp-3">
+                                <p className="text-sm text-content-muted leading-relaxed flex-1 mb-5 line-clamp-3">
                                   {data.excerpt}
                                 </p>
                                 <div className="flex items-center justify-between border-t border-gray-50 pt-4">
@@ -354,7 +354,7 @@ export default function BlogsPage() {
                                     <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center text-primary font-extrabold text-xs">
                                       {data.author[0]}
                                     </div>
-                                    <span className="text-xs font-bold text-[#0f172a]">
+                                    <span className="text-xs font-bold text-content-dark">
                                       {data.author}
                                     </span>
                                   </div>

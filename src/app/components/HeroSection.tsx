@@ -3,64 +3,79 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Container } from "@/components/marketing/section";
 
 export default function HeroSection() {
   const t = useTranslations("landing.hero");
   const router = useRouter();
 
   return (
-    <section className="top-0 relative w-full min-h-screen bg-secondary flex flex-col items-center justify-center pt-32 pb-20 px-4 text-center overflow-hidden">
+    <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-secondary px-4 pb-20 pt-32 text-center">
+      <div
+        aria-hidden="true"
+        className="bg-grid-dark pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -start-24 -top-24 h-96 w-96 rounded-full bg-primary-500/20 blur-[150px]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -end-24 top-1/3 h-80 w-80 rounded-full bg-primary-400/10 blur-[140px]"
+      />
 
-      {/* Content */}
-      <div className="max-w-4xl mx-auto z-10 flex flex-col items-center">
-        <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight whitespace-pre-line">
+      <Container size="md" className="relative z-10 flex flex-col items-center">
+        <h1 className="mb-6 whitespace-pre-line text-display-sm text-white sm:text-display-lg md:text-display-xl">
           {t("title")}
         </h1>
-        <p className="text-lg md:text-xl text-gray-300 max-w-2xl mb-10">
+        <p className="mb-10 max-w-2xl text-body-lg text-white/55 md:text-xl">
           {t("subtitle")}
         </p>
 
-        <button
+        <Button
           onClick={() => router.push("/book-demo")}
-          className="bg-white hover:bg-gray-100 text-secondary font-bold py-3 px-8 rounded-full transition-colors text-lg cursor-pointer"
+          size="lg"
+          shape="pill"
+          className="group text-base"
         >
           {t("cta")}
-        </button>
-      </div>
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180 rtl:group-hover:-translate-x-0.5" />
+        </Button>
+      </Container>
 
-      <div className="w-full max-w-6xl mx-auto mt-20 grid grid-cols-1 md:grid-cols-3 gap-6 items-end z-10">
+      <Container size="lg" className="relative z-10 mt-16 md:mt-20">
+        <div className="grid grid-cols-1 items-end gap-6 md:grid-cols-3">
+          <div className="relative h-62.5 overflow-hidden rounded-2xl border border-white/10 bg-card shadow-xl">
+            <Image
+              src="/home/first.png"
+              alt={t("placeholders.chart")}
+              fill
+              className="object-cover opacity-70 transition-opacity duration-500 hover:opacity-100"
+            />
+          </div>
 
-        <div className="relative bg-card rounded-2xl h-62.5 shadow-xl overflow-hidden border border-gray-100/10">
-          <Image
-            src="/home/first.png"
-            alt={t("placeholders.chart")}
-            fill
-            className="object-cover opacity-60 hover:opacity-100 transition-opacity"
-          />
+          <div className="relative h-87.5 overflow-hidden rounded-t-[40px] border border-white/10 bg-content shadow-2xl">
+            <Image
+              src="/home/third.png"
+              alt={t("placeholders.main_image")}
+              fill
+              priority
+              className="object-cover object-top"
+            />
+          </div>
+
+          <div className="relative h-62.5 overflow-hidden rounded-2xl border border-white/10 bg-card shadow-xl">
+            <Image
+              src="/home/second.png"
+              alt={t("placeholders.icon_3d")}
+              fill
+              className="object-cover opacity-70 transition-opacity duration-500 hover:opacity-100"
+            />
+          </div>
         </div>
-
-        <div className="bg-content rounded-t-[40px] h-87.5 shadow-2xl relative overflow-hidden border border-gray-100/10">
-          <Image
-            src="/home/third.png"
-            alt={t("placeholders.main_image")}
-            fill
-            priority
-            className="object-cover object-top"
-          />
-        </div>
-
-        <div className="relative bg-card rounded-2xl h-62.5 shadow-xl overflow-hidden border border-gray-100/10">
-          <Image
-            src="/home/second.png"
-            alt={t("placeholders.icon_3d")}
-            fill
-            className="object-cover opacity-60 hover:opacity-100 transition-opacity"
-          />
-        </div>
-
-      </div>
-
-      <div className="absolute top-[-10%] left-[-10%] w-96 h-96 bg-primary opacity-5 blur-[150px] rounded-full"></div>
+      </Container>
     </section>
   );
 }

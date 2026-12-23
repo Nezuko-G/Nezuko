@@ -3,46 +3,47 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { motion } from "framer-motion";
+import { Section, SectionHeader } from "@/components/marketing/section";
 
 export default function RolesSection() {
   const t = useTranslations("landing.roles");
 
   const roles = [
-    { 
-      id: "admin", 
-      ...t.raw("items.admin"), 
-      img: "/team/nagy.png" 
+    {
+      id: "admin",
+      ...t.raw("items.admin"),
+      img: "/team/nagy.png",
     },
-    { 
-      id: "manager", 
-      ...t.raw("items.manager"), 
-      img: "/team/abdo.png" 
+    {
+      id: "manager",
+      ...t.raw("items.manager"),
+      img: "/team/abdo.png",
     },
-    { 
-      id: "chro", 
-      ...t.raw("items.chro"), 
-      img: "/team/selim.png" 
+    {
+      id: "chro",
+      ...t.raw("items.chro"),
+      img: "/team/selim.png",
     },
-    { 
-      id: "payroll", 
-      ...t.raw("items.payroll"), 
-      img: "/team/naguib.png" 
+    {
+      id: "payroll",
+      ...t.raw("items.payroll"),
+      img: "/team/naguib.png",
     },
   ];
 
   const duplicatedRoles = [...roles, ...roles, ...roles];
 
   return (
-    <section className="w-full py-32 bg-background overflow-hidden">
-      <div className="max-w-6xl mx-auto flex flex-col items-center px-6 mb-20">
-        <h2 className="text-4xl md:text-6xl font-extrabold text-secondary text-center leading-tight">
-          {t("title")}
-        </h2>
-      </div>
+    <Section tone="light" spacing="lg" container={false} className="overflow-hidden">
+      <SectionHeader
+        title={t("title")}
+        className="mb-12 px-6 md:mb-16"
+        titleClassName="text-display-sm md:text-display-lg"
+      />
 
-      <div className="relative w-full flex overflow-x-hidden py-10 group">
-        <div className="absolute top-0 bottom-0 left-0 w-32 md:w-64 bg-linear-to-r from-background to-transparent z-20 pointer-events-none" />
-        <div className="absolute top-0 bottom-0 right-0 w-32 md:w-64 bg-linear-to-l from-background to-transparent z-20 pointer-events-none" />
+      <div className="group relative flex w-full overflow-x-hidden py-10">
+        <div className="pointer-events-none absolute bottom-0 start-0 top-0 z-20 w-24 bg-linear-to-r from-background to-transparent md:w-48 rtl:bg-linear-to-l" />
+        <div className="pointer-events-none absolute bottom-0 end-0 top-0 z-20 w-24 bg-linear-to-l from-background to-transparent md:w-48 rtl:bg-linear-to-r" />
 
         <motion.div
           className="flex gap-8 px-4"
@@ -56,23 +57,23 @@ export default function RolesSection() {
           {duplicatedRoles.map((role, index) => (
             <div
               key={`${role.id}-${index}`}
-              className="relative w-87.5 md:w-100 h-125 shrink-0 bg-[#F4F5F7] rounded-[40px] overflow-hidden border border-gray-200/50 hover:shadow-2xl transition-all cursor-pointer flex flex-col justify-end"
+              className="relative flex h-125 w-87.5 shrink-0 cursor-pointer flex-col justify-end overflow-hidden rounded-[40px] border border-border/70 bg-surface-muted transition-all duration-300 hover:shadow-2xl md:w-100"
             >
-              <div className="absolute top-0 left-0 right-0 h-[90%] bg-gray-200">
-                <Image 
+              <div className="absolute left-0 right-0 top-0 h-[90%] bg-neutral-200">
+                <Image
                   src={role.img}
                   alt={role.title}
                   fill
                   className="object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-[#F4F5F7] via-[#F4F5F7]/40 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-surface-muted via-surface-muted/40 to-transparent" />
               </div>
 
               <div className="relative z-10 p-10 pt-0">
-                <h3 className="text-2xl md:text-3xl font-black text-gray-900 mb-4 leading-tight">
+                <h3 className="mb-4 text-2xl font-black leading-tight text-content-dark md:text-3xl">
                   {role.title}
                 </h3>
-                <p className="text-gray-800 text-lg leading-relaxed font-semibold">
+                <p className="text-lg font-semibold leading-relaxed text-content">
                   {role.desc}
                 </p>
               </div>
@@ -80,6 +81,6 @@ export default function RolesSection() {
           ))}
         </motion.div>
       </div>
-    </section>
+    </Section>
   );
 }

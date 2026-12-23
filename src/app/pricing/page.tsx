@@ -19,8 +19,8 @@ import {
     type IconName,
 } from "./utils/pricing.utils";
 
-const DARK_BG = "bg-[#000028]";
-const LIGHT_BG = "bg-[#f8fafc]";
+const DARK_BG = "bg-secondary";
+const LIGHT_BG = "bg-background";
 
 function Section({
     dark = false,
@@ -46,7 +46,7 @@ function FaqRow({ q, a, index, dark }: { q: string; a: string; index: number; da
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.4, delay: index * 0.07 }}
-            className={`border-b last:border-0 ${dark ? "border-white/10" : "border-gray-100"}`}
+            className={`border-b last:border-0 ${dark ? "border-white/10" : "border-border"}`}
         >
             <button
                 onClick={() => setOpen(!open)}
@@ -56,7 +56,7 @@ function FaqRow({ q, a, index, dark }: { q: string; a: string; index: number; da
                     {q}
                 </span>
                 <span className={`shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-all group-hover:bg-primary/10 group-hover:text-primary
-                    ${dark ? "bg-white/10 text-white/40" : "bg-gray-100 text-gray-400"}`}>
+                    ${dark ? "bg-white/10 text-white/40" : "bg-gray-100 text-content-subtle"}`}>
                     {open ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
                 </span>
             </button>
@@ -69,7 +69,7 @@ function FaqRow({ q, a, index, dark }: { q: string; a: string; index: number; da
                         transition={{ duration: 0.25 }}
                         className="overflow-hidden"
                     >
-                        <p className={`pb-5 text-sm leading-relaxed ${dark ? "text-white/50" : "text-gray-500"}`}>{a}</p>
+                        <p className={`pb-5 text-sm leading-relaxed ${dark ? "text-white/50" : "text-content-muted"}`}>{a}</p>
                     </motion.div>
                 )}
             </AnimatePresence>
@@ -113,7 +113,7 @@ export default function PricingPage() {
                         </p>
                         <Link
                             href="/book-demo"
-                            className="inline-flex items-center gap-2 bg-primary text-white font-bold px-8 py-4 rounded-xl shadow-xl hover:bg-primary/90 transition-all text-sm"
+                            className="inline-flex items-center gap-2 bg-primary text-secondary font-bold px-8 py-4 rounded-xl shadow-xl hover:bg-primary/90 transition-all text-sm"
                         >
                             {t("hero.cta")} <ArrowRight size={16} />
                         </Link>
@@ -127,7 +127,7 @@ export default function PricingPage() {
                             initial={{ opacity: 0, y: 16 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="text-2xl md:text-4xl font-extrabold text-[#0f172a] text-center mb-12"
+                            className="text-2xl md:text-4xl font-extrabold text-content-dark text-center mb-12"
                         >
                             {t("how.title")}
                         </motion.h2>
@@ -141,7 +141,7 @@ export default function PricingPage() {
                                         whileInView={{ opacity: 1, y: 0 }}
                                         viewport={{ once: true }}
                                         transition={{ duration: 0.45, delay: i * 0.12 }}
-                                        className="bg-white rounded-2xl border border-gray-100 shadow-sm p-7 relative overflow-hidden"
+                                        className="bg-card rounded-2xl border border-border shadow-sm p-7 relative overflow-hidden"
                                     >
                                         <span className="absolute top-4 right-5 text-6xl font-black text-gray-50 select-none leading-none">
                                             {s.step}
@@ -149,8 +149,8 @@ export default function PricingPage() {
                                         <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                                             <Icon size={24} className="text-primary" />
                                         </div>
-                                        <h3 className="font-extrabold text-[#0f172a] text-lg mb-2">{howSteps[i]?.title}</h3>
-                                        <p className="text-sm text-gray-500 leading-relaxed">{howSteps[i]?.desc}</p>
+                                        <h3 className="font-extrabold text-content-dark text-lg mb-2">{howSteps[i]?.title}</h3>
+                                        <p className="text-sm text-content-muted leading-relaxed">{howSteps[i]?.desc}</p>
                                     </motion.div>
                                 );
                             })}
@@ -205,7 +205,7 @@ export default function PricingPage() {
                                     <div className="mt-10 flex flex-col gap-3">
                                         <Link
                                             href="/demo"
-                                            className="flex items-center justify-center gap-2 bg-primary text-white font-bold py-4 rounded-xl shadow-lg shadow-primary/30 hover:bg-primary/90 transition-all text-sm"
+                                            className="flex items-center justify-center gap-2 bg-primary text-secondary font-bold py-4 rounded-xl shadow-lg shadow-primary/30 hover:bg-primary/90 transition-all text-sm"
                                         >
                                             {t("plan.ctaDemo")} <ArrowRight size={15} />
                                         </Link>
@@ -257,10 +257,10 @@ export default function PricingPage() {
                             viewport={{ once: true }}
                             className="text-center mb-12"
                         >
-                            <h2 className="text-3xl md:text-4xl font-extrabold text-[#0f172a] mb-3">
+                            <h2 className="text-3xl md:text-4xl font-extrabold text-content-dark mb-3">
                                 {t("features.title")}
                             </h2>
-                            <p className="text-gray-500 text-base max-w-xl mx-auto">{t("features.subtitle")}</p>
+                            <p className="text-content-muted text-base max-w-xl mx-auto">{t("features.subtitle")}</p>
                         </motion.div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
                             {FEATURES.map((f, i) => {
@@ -272,15 +272,15 @@ export default function PricingPage() {
                                         whileInView={{ opacity: 1, y: 0 }}
                                         viewport={{ once: true }}
                                         transition={{ duration: 0.4, delay: i * 0.08 }}
-                                        className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6"
+                                        className="bg-card rounded-2xl border border-border shadow-sm p-6"
                                     >
                                         <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                                             <Icon size={20} className="text-primary" />
                                         </div>
-                                        <h3 className="font-extrabold text-[#0f172a] text-base mb-1.5">
+                                        <h3 className="font-extrabold text-content-dark text-base mb-1.5">
                                             {featureItems[i]?.title}
                                         </h3>
-                                        <p className="text-sm text-gray-500 leading-relaxed">
+                                        <p className="text-sm text-content-muted leading-relaxed">
                                             {featureItems[i]?.desc}
                                         </p>
                                     </motion.div>
@@ -358,10 +358,10 @@ export default function PricingPage() {
                             viewport={{ once: true }}
                             className="text-center mb-12"
                         >
-                            <h2 className="text-3xl md:text-5xl font-extrabold text-[#0f172a] mb-3">
+                            <h2 className="text-3xl md:text-5xl font-extrabold text-content-dark mb-3">
                                 {t("testimonials.title")}
                             </h2>
-                            <p className="text-gray-500 text-lg">{t("testimonials.subtitle")}</p>
+                            <p className="text-content-muted text-lg">{t("testimonials.subtitle")}</p>
                         </motion.div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                             {TESTIMONIALS.map((item, i) => (
@@ -371,7 +371,7 @@ export default function PricingPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ duration: 0.5, delay: i * 0.15 }}
-                                    className="bg-white rounded-4xl border border-gray-100 shadow-xl p-8 flex flex-col justify-between min-h-75"
+                                    className="bg-card rounded-4xl border border-border shadow-xl p-8 flex flex-col justify-between min-h-75"
                                 >
                                     <div>
                                         <div className="flex gap-0.5 mb-5">
@@ -379,7 +379,7 @@ export default function PricingPage() {
                                                 <Star key={s} size={14} className="text-amber-400 fill-amber-400" />
                                             ))}
                                         </div>
-                                        <p className="text-[#0f172a] text-base leading-relaxed font-semibold mb-6">
+                                        <p className="text-content-dark text-base leading-relaxed font-semibold mb-6">
                                             &quot;{item.quote}&quot;
                                         </p>
                                     </div>
@@ -393,8 +393,8 @@ export default function PricingPage() {
                                             />
                                         </div>
                                         <div>
-                                            <p className="font-black text-[#0f172a] text-sm">{item.name}</p>
-                                            <p className="text-xs text-gray-400">
+                                            <p className="font-black text-content-dark text-sm">{item.name}</p>
+                                            <p className="text-xs text-content-subtle">
                                                 {item.role}{" "}
                                                 <span className="text-primary font-bold">@ {item.company}</span>
                                             </p>
@@ -430,12 +430,12 @@ export default function PricingPage() {
                             viewport={{ once: true }}
                             className="text-center mb-12"
                         >
-                            <h2 className="text-3xl md:text-5xl font-extrabold text-[#0f172a] mb-3">
+                            <h2 className="text-3xl md:text-5xl font-extrabold text-content-dark mb-3">
                                 {t("faq.title")}
                             </h2>
-                            <p className="text-gray-500 text-lg">{t("faq.subtitle")}</p>
+                            <p className="text-content-muted text-lg">{t("faq.subtitle")}</p>
                         </motion.div>
-                        <div className="bg-white rounded-4xl border border-gray-100 shadow-lg px-6 md:px-10 py-2">
+                        <div className="bg-card rounded-4xl border border-border shadow-lg px-6 md:px-10 py-2">
                             {faqs.map((item, i) => (
                                 <FaqRow key={i} q={item.q} a={item.a} index={i} dark={false} />
                             ))}
@@ -470,7 +470,7 @@ export default function PricingPage() {
                             <div className="flex flex-col sm:flex-row gap-4 justify-center">
                                 <Link
                                     href="/demo"
-                                    className="inline-flex items-center justify-center gap-2 bg-primary text-white font-bold px-8 py-4 rounded-xl shadow-xl hover:bg-primary/90 transition-all text-sm"
+                                    className="inline-flex items-center justify-center gap-2 bg-primary text-secondary font-bold px-8 py-4 rounded-xl shadow-xl hover:bg-primary/90 transition-all text-sm"
                                 >
                                     {t("cta.ctaDemo")} <ArrowRight size={16} />
                                 </Link>

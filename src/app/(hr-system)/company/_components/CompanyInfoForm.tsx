@@ -5,6 +5,9 @@ import { useTranslations } from "next-intl";
 import { useCompanyInfo, useUpdateCompanyInfo, useUploadLogo, useDeleteLogo } from "../hooks/useCompany";
 import { useAuthStore } from "@/hooks/useAuthStore";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Field } from "@/components/ui/field";
+import { Input } from "@/components/ui/input";
 import CompanyLogoSection from "./CompanyLogoSection";
 
 const EDIT_ROLES = ["HR_ADMIN"];
@@ -92,11 +95,8 @@ export default function CompanyInfoForm() {
   };
 
   if (isLoading) {
-    return <div className="text-content-muted p-6">{t("states.loading")}</div>;
+    return <div className="p-6 text-content-muted">{t("states.loading")}</div>;
   }
-
-  const inputClass = "w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm text-content focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed";
-  const fieldRow = "grid grid-cols-1 md:grid-cols-2 gap-4";
 
   return (
     <div className="space-y-8">
@@ -111,30 +111,32 @@ export default function CompanyInfoForm() {
       />
 
       {sections.map(({ titleKey, fields }) => (
-        <div key={titleKey} className="rounded-xl border border-gray-200 bg-card p-6">
-          <h3 className="text-base font-semibold text-content-dark mb-4">{t(`sections.${titleKey}`)}</h3>
-          <div className={fieldRow}>
+        <Card key={titleKey} className="p-5 sm:p-6">
+          <h3 className="mb-4 text-title-sm font-semibold text-content-dark">
+            {t(`sections.${titleKey}`)}
+          </h3>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {fields.map(({ key, required, spanFull }) => (
-              <div key={key} className={spanFull ? "md:col-span-2" : undefined}>
-                <label className="block text-sm font-medium text-content mb-1">
-                  {t(`fields.${key}`)}
-                  {required && <span className="text-status-error"> *</span>}
-                </label>
-                <input
-                  className={inputClass}
+              <Field
+                key={key}
+                label={t(`fields.${key}`)}
+                required={required}
+                className={spanFull ? "md:col-span-2" : undefined}
+              >
+                <Input
                   value={form[key] ?? ""}
                   onChange={(e) => changed(key, e.target.value)}
                   disabled={!canEdit}
                 />
-              </div>
+              </Field>
             ))}
           </div>
-        </div>
+        </Card>
       ))}
 
       {canEdit && (
         <div className="flex justify-end">
-          <Button onClick={handleSave} disabled={updateMutation.isPending}>
+          <Button onClick={handleSave} loading={updateMutation.isPending}>
             {updateMutation.isPending ? t("buttons.saving") : t("buttons.save")}
           </Button>
         </div>
